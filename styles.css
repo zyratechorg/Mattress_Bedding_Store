@@ -1,0 +1,1582 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap');
+
+/* ==========================================================================
+   1. GLOBAL PLATFORM VARIABLES & THEMES
+   ========================================================================== */
+:root {
+    --font-sans: 'Manrope', sans-serif;
+    --font-heading: 'Cormorant Garamond', serif;
+
+    /* Champagne, Oatmeal Cream & Gold Colors */
+    --color-bg-primary: #FDFDFD;
+    --color-bg-secondary: #F6F4F0;
+    --color-accent: #C5A880; 
+    --color-accent-hover: #B4966F;
+    --color-text-primary: #1F2E37;
+    --color-text-secondary: #5C748D;
+    --color-glass-bg: rgba(255, 255, 255, 0.45);
+    --color-glass-border: rgba(255, 255, 255, 0.25);
+    
+    /* Easings */
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out-expo: cubic-bezier(0.87, 0, 0.13, 1);
+    --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-elastic: cubic-bezier(0.25, 1.25, 0.5, 1.25);
+}
+
+.dark {
+    --color-bg-primary: #090E12;
+    --color-bg-secondary: #10161C;
+    --color-accent: #D4AF37; 
+    --color-accent-hover: #E8C34C;
+    --color-text-primary: #F5EFEB;
+    --color-text-secondary: #8FA1AC;
+    --color-glass-bg: rgba(16, 22, 28, 0.5);
+    --color-glass-border: rgba(255, 255, 255, 0.08);
+}
+
+/* ==========================================================================
+   2. LUXURY TYPOGRAPHY SYSTEM OVERRIDES
+   ========================================================================== */
+body {
+    font-family: var(--font-sans) !important;
+    font-weight: 400;
+    line-height: 1.8 !important;
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+/* Headings base */
+h1, h2, h3, h4, h5, h6, .font-heading {
+    font-family: var(--font-heading) !important;
+    font-weight: 600;
+    line-height: 1.2 !important;
+    letter-spacing: -0.02em;
+    color: var(--color-text-primary);
+}
+
+/* Hero Heading styling */
+h1, .hero-h1-home, .hero-h1-promo, .hero-h1-about, .hero-h1-services, .hero-h1-collection, .hero-h1-bookings, .hero-h1-contact {
+    font-family: var(--font-heading) !important;
+    font-weight: 700 !important;
+    font-size: clamp(3rem, 7vw, 5.5rem) !important;
+    line-height: 1.15 !important;
+    letter-spacing: -0.03em !important;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+/* Section Headings */
+h2 {
+    font-family: var(--font-heading) !important;
+    font-weight: 600 !important;
+    font-size: clamp(2.2rem, 4.5vw, 3.5rem) !important;
+    line-height: 1.25 !important;
+    letter-spacing: -0.02em !important;
+}
+
+/* Subheadings */
+h3, .category-title {
+    font-family: var(--font-heading) !important;
+    font-weight: 500 !important;
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem) !important;
+    line-height: 1.3 !important;
+}
+
+h4, h5, h6 {
+    font-family: var(--font-heading) !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+}
+
+/* Body Copy and descriptions */
+p, .body-text {
+    font-family: var(--font-sans) !important;
+    font-weight: 400 !important;
+    font-size: clamp(0.98rem, 1.4vw, 1.1rem) !important;
+    line-height: 1.8 !important;
+    color: var(--color-text-secondary);
+    max-width: 75ch;
+}
+
+/* Header Navigation items */
+header nav {
+    gap: 1.75rem !important;
+}
+.nav-link, header nav a, #mobile-menu a {
+    font-family: var(--font-sans) !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.06em !important;
+    font-size: 0.88rem !important;
+    text-transform: uppercase;
+}
+
+/* Product Titles */
+.product-title, .product-card h3, [class*="product-card"] h3 {
+    font-family: var(--font-sans) !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.01em !important;
+}
+
+/* Category Titles */
+.category-card h3, [class*="category"] h3 {
+    font-family: var(--font-heading) !important;
+    font-weight: 600 !important;
+}
+
+/* Buttons */
+button, a.btn-style-magnetic-shine, a.btn-style-border-draw, [class*="btn"] {
+    font-family: var(--font-sans) !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase;
+    font-size: 0.85rem !important;
+}
+
+/* Pricing tags */
+.price-tag, [class*="price"] {
+    font-family: var(--font-sans) !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
+}
+
+/* Product Features */
+.product-features, [class*="features"] {
+    font-family: var(--font-sans) !important;
+    font-weight: 500 !important;
+}
+
+/* FAQ Accordion Elements */
+.faq-card div.flex span, .faq-card header, [onclick*="toggleFAQ"] span {
+    font-family: var(--font-sans) !important;
+    font-weight: 600 !important;
+}
+.faq-card p {
+    font-family: var(--font-sans) !important;
+    font-weight: 400 !important;
+}
+
+/* Testimonials */
+.testimonial-slide h4, .testimonial-author {
+    font-family: var(--font-heading) !important;
+    font-weight: 600 !important;
+}
+.testimonial-slide p, .testimonial-text {
+    font-family: var(--font-sans) !important;
+    font-weight: 400 !important;
+}
+
+/* Blog Posts */
+.blog-title, article h3 {
+    font-family: var(--font-heading) !important;
+    font-weight: 600 !important;
+}
+.blog-desc, article p {
+    font-family: var(--font-sans) !important;
+    font-weight: 400 !important;
+}
+
+/* Footer elements */
+footer h3, footer h4, footer .font-heading {
+    font-family: var(--font-heading) !important;
+    font-weight: 600 !important;
+}
+footer a {
+    font-family: var(--font-sans) !important;
+    font-weight: 400 !important;
+}
+
+/* Forms and fields */
+form label {
+    font-family: var(--font-sans) !important;
+    font-weight: 500 !important;
+}
+form input, form select, form textarea {
+    font-family: var(--font-sans) !important;
+    font-weight: 400 !important;
+}
+
+/* ==========================================================================
+   3. UNIQUE HERO DESIGN SCHEMES (Mapped programmatically per Page)
+   ========================================================================== */
+
+/* --- 3.1 PAGE 1: HOME PAGE (index.html) --- */
+/* Heading: Split Character Reveal + Character Rotation */
+.hero-h1-home .split-char {
+    display: inline-block;
+    transform: rotate(-15deg) translateY(35px);
+    opacity: 0;
+    transition: transform 0.8s var(--ease-out-expo), opacity 0.8s var(--ease-out-expo);
+}
+.hero-h1-home.is-visible .split-char {
+    transform: rotate(0deg) translateY(0);
+    opacity: 1;
+}
+/* Subtitle: Cinematic Fade + Blur to Sharp */
+.hero-sub-home {
+    opacity: 0;
+    filter: blur(10px);
+    transition: opacity 1.2s var(--ease-out-expo), filter 1.2s var(--ease-out-expo);
+    transition-delay: 0.4s;
+}
+.hero-sub-home.is-visible {
+    opacity: 1;
+    filter: blur(0);
+}
+/* CTA Buttons: Glass Reflection + Light Sweep */
+.hero-cta-home {
+    position: relative;
+    overflow: hidden;
+}
+.hero-cta-home::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.8s var(--ease-out-expo);
+}
+.hero-cta-home:hover::before {
+    left: 150%;
+}
+/* Bg: Aurora Gradient + Particles */
+.hero-bg-home {
+    background: linear-gradient(135deg, rgba(197, 168, 128, 0.08) 0%, rgba(92, 116, 141, 0.05) 50%, transparent 100%);
+}
+/* Image: Diagonal Sweep reveal */
+.hero-img-home {
+    clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+    transition: clip-path 1.5s var(--ease-out-expo);
+}
+.hero-img-home.is-visible {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* --- 3.2 PAGE 2: PROMOTIONS (home-2.html) --- */
+/* Heading: Word Stagger + Mask Reveal */
+.word-mask {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+}
+.word-rise {
+    display: inline-block;
+    transform: translateY(100%);
+    transition: transform 1s var(--ease-out-expo);
+}
+.hero-h1-promo.is-visible .word-rise {
+    transform: translateY(0);
+}
+/* Subtitle: Scale Reveal + Cinematic Fade */
+.hero-sub-promo {
+    opacity: 0;
+    transform: scale(0.95);
+    transition: opacity 1s var(--ease-out-expo), transform 1s var(--ease-out-expo);
+    transition-delay: 0.5s;
+}
+.hero-sub-promo.is-visible {
+    opacity: 1;
+    transform: scale(1);
+}
+/* CTA Buttons: Outline Border Draw */
+.hero-cta-promo {
+    position: relative;
+    border: 1px solid transparent;
+}
+.hero-cta-promo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--color-accent);
+    border-radius: inherit;
+    transform: scale(1.05);
+    opacity: 0;
+    transition: transform 0.4s var(--ease-out-back), opacity 0.4s;
+}
+.hero-cta-promo:hover::after {
+    transform: scale(1);
+    opacity: 1;
+}
+/* Bg: Color-shifting Mesh Gradient */
+.hero-bg-promo {
+    background: radial-gradient(circle at 10% 20%, rgba(197,168,128,0.12), transparent),
+                radial-gradient(circle at 90% 80%, rgba(212,175,55,0.08), transparent);
+    animation: shiftMesh 12s infinite alternate ease-in-out;
+}
+@keyframes shiftMesh {
+    0% { filter: hue-rotate(0deg); }
+    100% { filter: hue-rotate(20deg); }
+}
+/* Image: Grayscale Zoom-out reveal */
+.hero-img-promo img {
+    transform: scale(1.15);
+    filter: grayscale(100%) blur(4px);
+    transition: transform 1.6s var(--ease-out-expo), filter 1.6s var(--ease-out-expo);
+}
+.hero-img-promo.is-visible img {
+    transform: scale(1);
+    filter: grayscale(0) blur(0);
+}
+
+/* --- 3.3 PAGE 3: ABOUT US (about.html) --- */
+/* Heading: Blur to Sharp + Metallic Shine */
+.hero-h1-about .split-char {
+    filter: blur(12px);
+    opacity: 0;
+    background: linear-gradient(135deg, var(--color-text-primary) 30%, #FFF 50%, var(--color-text-primary) 70%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    transition: opacity 0.8s var(--ease-out-expo), filter 0.8s var(--ease-out-expo);
+}
+.hero-h1-about.is-visible .split-char {
+    opacity: 1;
+    filter: blur(0);
+    animation: metalShine 1.8s var(--ease-out-expo) forwards;
+}
+@keyframes metalShine {
+    to { background-position: -200% center; }
+}
+/* Subtitle: Letter Cascade waterfall */
+.hero-sub-about .split-char {
+    display: inline-block;
+    transform: translateY(-25px);
+    opacity: 0;
+    transition: transform 0.6s var(--ease-out-back), opacity 0.6s;
+}
+.hero-sub-about.is-visible .split-char {
+    transform: translateY(0);
+    opacity: 1;
+}
+/* CTA Buttons: Invert Color Pop + magnetic hover */
+.hero-cta-about {
+    transition: background-color 0.4s, color 0.4s, transform 0.4s var(--ease-out-expo);
+}
+.hero-cta-about:hover {
+    background-color: var(--color-text-primary);
+    color: var(--color-bg-primary);
+}
+/* Bg: Floating Soft Blobs */
+.hero-bg-about {
+    background: radial-gradient(circle at 50% 50%, rgba(197, 168, 128, 0.08), transparent 70%);
+}
+/* Image: Vertical Curtain Slide-Up */
+.hero-img-about {
+    position: relative;
+    overflow: hidden;
+}
+.hero-img-about::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-accent);
+    transform: translateY(0);
+    transition: transform 1.2s var(--ease-in-out-expo);
+}
+.hero-img-about.is-visible::after {
+    transform: translateY(-100%);
+}
+
+/* --- 3.4 PAGE 4: SERVICES (services.html) --- */
+/* Heading: Perspective Text + 3D Text Entrance */
+.hero-h1-services .split-char {
+    display: inline-block;
+    transform: perspective(600px) rotateX(-90deg) translateZ(30px);
+    opacity: 0;
+    transition: transform 1s var(--ease-out-expo), opacity 1s var(--ease-out-expo);
+}
+.hero-h1-services.is-visible .split-char {
+    transform: perspective(600px) rotateX(0deg) translateZ(0);
+    opacity: 1;
+}
+/* Subtitle: Underline Draw reveal */
+.hero-sub-services {
+    position: relative;
+    display: inline-block;
+}
+.hero-sub-services::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--color-accent);
+    transition: width 1.2s var(--ease-out-expo);
+    transition-delay: 0.5s;
+}
+.hero-sub-services.is-visible::after {
+    width: 100%;
+}
+/* CTA Buttons: Glow Reveal Pulse */
+.hero-cta-services:hover {
+    box-shadow: 0 0 30px rgba(197, 168, 128, 0.4);
+    transform: translateY(-2px);
+}
+/* Bg: Moving Light Beams */
+.hero-bg-services {
+    background: linear-gradient(90deg, rgba(92,116,141,0.05), rgba(197,168,128,0.05));
+}
+/* Image: Circular Radial Zoom */
+.hero-img-services {
+    clip-path: circle(0% at 50% 50%);
+    transition: clip-path 1.4s var(--ease-out-expo);
+}
+.hero-img-services.is-visible {
+    clip-path: circle(75% at 50% 50%);
+}
+
+
+/* --- 3.6 PAGE 6: CONSULTATIONS (events.html) --- */
+/* Heading: Letter Cascade + Character Rotation */
+.hero-h1-bookings .split-char {
+    display: inline-block;
+    transform: translateY(-40px) rotate(25deg);
+    opacity: 0;
+    transition: transform 0.8s var(--ease-out-back), opacity 0.8s;
+}
+.hero-h1-bookings.is-visible .split-char {
+    transform: translateY(0) rotate(0);
+    opacity: 1;
+}
+/* Subtitle: Glow Reveal */
+.hero-sub-bookings {
+    opacity: 0;
+    text-shadow: 0 0 15px rgba(197, 168, 128, 0);
+    transition: opacity 1.2s var(--ease-out-expo), text-shadow 1.2s;
+    transition-delay: 0.4s;
+}
+.hero-sub-bookings.is-visible {
+    opacity: 1;
+    text-shadow: 0 0 8px rgba(197, 168, 128, 0.2);
+}
+/* CTA Buttons: Liquid Fill hover style */
+.hero-cta-bookings {
+    position: relative;
+    z-index: 1;
+}
+.hero-cta-bookings::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0%;
+    background-color: var(--color-accent);
+    transition: height 0.4s var(--ease-out-expo);
+    z-index: -1;
+    border-radius: inherit;
+}
+.hero-cta-bookings:hover::before {
+    height: 100%;
+}
+/* Bg: Aurora Gradient */
+.hero-bg-bookings {
+    background: linear-gradient(180deg, rgba(197, 168, 128, 0.08), transparent);
+}
+/* Image: Circular Mask Zoom */
+.hero-img-bookings {
+    clip-path: circle(0% at 50% 50%);
+    transition: clip-path 1.4s var(--ease-out-expo);
+}
+.hero-img-bookings.is-visible {
+    clip-path: circle(75% at 50% 50%);
+}
+
+/* --- 3.7 PAGE 7: CONTACT (contact.html) --- */
+/* Heading: Gradient Shine + Metallic Shine */
+.hero-h1-contact {
+    background: linear-gradient(135deg, var(--color-text-primary) 30%, #FFF 50%, var(--color-text-primary) 70%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    opacity: 0;
+    transition: opacity 0.8s;
+}
+.hero-h1-contact.is-visible {
+    opacity: 1;
+    animation: metalShine 1.8s var(--ease-out-expo) forwards;
+}
+/* Subtitle: Blur to Sharp */
+.hero-sub-contact {
+    opacity: 0;
+    filter: blur(10px);
+    transition: opacity 1.2s var(--ease-out-expo), filter 1.2s var(--ease-out-expo);
+    transition-delay: 0.4s;
+}
+.hero-sub-contact.is-visible {
+    opacity: 1;
+    filter: blur(0);
+}
+/* CTA Buttons: Scale Reveal */
+.hero-cta-contact {
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+    transition-delay: 0.6s;
+}
+.hero-cta-contact.is-visible {
+    opacity: 1;
+    transform: scale(1);
+}
+/* Bg: Light Sweep stardust */
+.hero-bg-contact {
+    background: radial-gradient(circle at 50% 50%, rgba(92, 116, 141, 0.08) 0%, transparent 80%);
+}
+/* Image: Slide reveal zoom focus */
+.hero-img-contact {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: opacity 1s var(--ease-out-expo), transform 1s var(--ease-out-expo);
+}
+.hero-img-contact.is-visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* ==========================================================================
+   4. PLATFORM CORE ANIMATION OVERLAYS (Scroll, Noise, Cursor)
+   ========================================================================== */
+.scroll-progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--color-accent), #ECE0D1);
+    z-index: 100;
+}
+::-webkit-scrollbar {
+    width: 10px;
+}
+::-webkit-scrollbar-track {
+    background: var(--color-bg-secondary);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--color-text-secondary);
+    border-radius: 5px;
+    border: 2px solid var(--color-bg-secondary);
+}
+.scroll-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: var(--color-bg-primary);
+    border: 1px solid var(--color-glass-border);
+    color: var(--color-text-primary);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(100px);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.5s var(--ease-out-expo);
+    z-index: 99;
+}
+.scroll-to-top.visible {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+}
+.custom-cursor {
+    width: 8px;
+    height: 8px;
+    background-color: var(--color-accent);
+    border-radius: 50%;
+    position: fixed;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 10000;
+    transition: width 0.3s, height 0.3s, background-color 0.3s;
+}
+.custom-cursor-follower {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--color-accent);
+    border-radius: 50%;
+    position: fixed;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 9999;
+    transition: width 0.4s var(--ease-out-expo), height 0.4s var(--ease-out-expo), border-color 0.4s, background-color 0.4s, transform 0.1s ease-out;
+}
+.custom-cursor.hovering {
+    width: 24px;
+    height: 24px;
+    background-color: rgba(197, 168, 128, 0.2);
+}
+.custom-cursor-follower.hovering {
+    width: 60px;
+    height: 60px;
+    border-color: transparent;
+    background-color: rgba(197, 168, 128, 0.15);
+}
+.noise-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3e%3cfilter id='noiseFilter'%3e%3cturbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3e%3c/filter%3e%3crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3e%3c/svg%3e");
+    opacity: 0.02;
+    z-index: 9998;
+    pointer-events: none;
+}
+.luxury-loader {
+    position: fixed;
+    inset: 0;
+    background: var(--color-bg-primary);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 1.2s var(--ease-out-expo), visibility 1.2s var(--ease-out-expo);
+}
+.luxury-loader.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+.loader-progress-wrap {
+    width: 200px;
+    height: 2px;
+    background: rgba(197, 168, 128, 0.15);
+    border-radius: 1px;
+    overflow: hidden;
+    position: relative;
+    margin-top: 1rem;
+}
+.loader-progress {
+    width: 0%;
+    height: 100%;
+    background: var(--color-accent);
+}
+
+/* Parallax details */
+.floating-pillow {
+    animation: floatPillow 6s infinite alternate ease-in-out;
+}
+.floating-sleep-icon {
+    animation: floatIcon 5s infinite alternate ease-in-out;
+}
+.floating-glass-badge {
+    animation: floatBadge 7s infinite alternate ease-in-out;
+}
+.stagger-children [data-animate]:nth-child(1) { animation-delay: 0.05s; }
+.stagger-children [data-animate]:nth-child(2) { animation-delay: 0.15s; }
+.stagger-children [data-animate]:nth-child(3) { animation-delay: 0.25s; }
+.stagger-children [data-animate]:nth-child(4) { animation-delay: 0.35s; }
+
+/* Reduced Motion Settings */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+        animation-delay: -1ms !important;
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0s !important;
+        transform: none !important;
+        filter: none !important;
+    }
+}
+
+/* ==========================================================================
+   DARK MODE: Fix invisible text (orange-600 = #2C3E50 navy, orange-700 = #1F2D3D near-black)
+   These are invisible on dark backgrounds — override to Champagne Gold (#C8A97E)
+   ========================================================================== */
+
+/* Eyebrow labels, badge text, icon colors, star ratings */
+.dark .text-orange-500,
+.dark .text-orange-600,
+.dark .text-orange-700 {
+    color: #C8A97E !important;
+}
+
+/* Button borders that use border-orange-600 */
+.dark .border-orange-600 {
+    border-color: #C8A97E !important;
+}
+
+/* Hover text overrides */
+.dark .hover\:text-orange-600:hover,
+.dark .hover\:text-orange-700:hover {
+    color: #C8A97E !important;
+}
+
+/* Button bg hover in dark mode */
+.dark .hover\:bg-orange-600:hover {
+    background-color: #C8A97E !important;
+}
+.dark .hover\:bg-orange-700:hover {
+    background-color: #D8B98A !important;
+}
+
+/* Inline focus rings / borders */
+.dark .focus\:border-orange-600:focus,
+.dark .focus\:ring-orange-600:focus {
+    border-color: #C8A97E !important;
+    --tw-ring-color: rgba(200, 169, 126, 0.4) !important;
+}
+
+/* ==========================================================================
+   HERO & SECTION TEXT ANIMATIONS — Premium Cinematic Reveals (All Pages)
+   ========================================================================== */
+
+/* --- Keyframes --- */
+@keyframes lux-word-rise {
+    from { opacity: 0; transform: translateY(50px) skewY(2deg); filter: blur(6px); }
+    to   { opacity: 1; transform: translateY(0) skewY(0);       filter: blur(0); }
+}
+@keyframes lux-fade-blur {
+    from { opacity: 0; transform: translateY(24px); filter: blur(8px); }
+    to   { opacity: 1; transform: translateY(0);    filter: blur(0); }
+}
+@keyframes lux-eyebrow-slide {
+    from { opacity: 0; transform: translateX(-24px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes lux-cta-pop {
+    from { opacity: 0; transform: translateY(28px) scale(0.93); }
+    70%  { transform: translateY(-4px) scale(1.02); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes lux-slide-from-right {
+    from { opacity: 0; transform: translateX(50px);  filter: blur(4px); }
+    to   { opacity: 1; transform: translateX(0);     filter: blur(0); }
+}
+@keyframes lux-slide-from-left {
+    from { opacity: 0; transform: translateX(-50px); filter: blur(4px); }
+    to   { opacity: 1; transform: translateX(0);     filter: blur(0); }
+}
+@keyframes lux-flip-up {
+    from { opacity: 0; transform: perspective(600px) rotateX(-25deg) translateY(40px); }
+    to   { opacity: 1; transform: perspective(600px) rotateX(0deg) translateY(0); }
+}
+@keyframes lux-zoom-in {
+    from { opacity: 0; transform: scale(0.85); filter: blur(4px); }
+    to   { opacity: 1; transform: scale(1);    filter: blur(0); }
+}
+@keyframes lux-clip-reveal {
+    from { opacity: 0; clip-path: inset(100% 0 0 0); transform: translateY(20px); }
+    to   { opacity: 1; clip-path: inset(0% 0 0 0);   transform: translateY(0); }
+}
+@keyframes lux-tilt-in {
+    from { opacity: 0; transform: perspective(800px) rotateY(-15deg) translateX(-20px); }
+    to   { opacity: 1; transform: perspective(800px) rotateY(0) translateX(0); }
+}
+@keyframes lux-wave-rise {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Initial hidden state for all animatable elements --- */
+[data-animate] { opacity: 0; }
+
+/* fade-down: hero headings, subtitles, CTA groups */
+[data-animate="fade-down"] {
+    transform: translateY(40px);
+    filter: blur(6px);
+    transition: opacity 1s var(--ease-out-expo), transform 1s var(--ease-out-expo), filter 0.8s ease-out;
+}
+[data-animate="fade-down"].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+}
+
+/* clip-reveal — section h2 headings */
+[data-animate="clip-reveal"] {
+    transform: translateY(25px);
+    transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo);
+}
+[data-animate="clip-reveal"].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* flip-up — feature/service cards */
+[data-animate="flip-up"] {
+    transform: translateY(35px);
+    transition: opacity 0.75s var(--ease-out-expo), transform 0.75s var(--ease-out-expo);
+}
+[data-animate="flip-up"].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* slide-right (enters from left) */
+[data-animate="slide-right"] {
+    transform: translateX(-40px);
+    transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo);
+}
+[data-animate="slide-right"].is-visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* slide-left (enters from right) */
+[data-animate="slide-left"] {
+    transform: translateX(40px);
+    transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo);
+}
+[data-animate="slide-left"].is-visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* zoom-in */
+[data-animate="zoom-in"] {
+    transform: scale(0.88);
+    transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+}
+[data-animate="zoom-in"].is-visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* tilt-in — testimonial cards */
+[data-animate="tilt-in"] {
+    transform: translateY(30px) translateX(-15px);
+    transition: opacity 0.85s var(--ease-out-expo), transform 0.85s var(--ease-out-expo);
+}
+[data-animate="tilt-in"].is-visible {
+    opacity: 1;
+    transform: translateY(0) translateX(0);
+}
+
+/* pulse-glow — event/CTA boxes */
+[data-animate="pulse-glow"] {
+    transform: scale(0.94) translateY(20px);
+    transition: opacity 1s var(--ease-out-expo), transform 1s var(--ease-out-expo);
+}
+[data-animate="pulse-glow"].is-visible {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+/* wave-rise — footer */
+[data-animate="wave-rise"] {
+    transform: translateY(30px);
+    transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo);
+}
+[data-animate="wave-rise"].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- CINEMATIC HERO OVERRIDES: First section on every page --- */
+/* H1: Dramatic word-rise with blur */
+main > section:first-of-type h1[data-animate="fade-down"],
+main > section:first-of-type h1 {
+    opacity: 0;
+    animation: lux-word-rise 1.3s var(--ease-out-expo) 0.3s both paused;
+    transition: none !important;
+    filter: none !important;
+    transform: none !important;
+}
+main > section:first-of-type h1.is-visible,
+main > section:first-of-type h1[data-animate="fade-down"].is-visible {
+    animation-play-state: running;
+}
+
+/* Subtitle: Cinematic blur-fade */
+main > section:first-of-type p[data-animate="fade-down"] {
+    opacity: 0;
+    animation: lux-fade-blur 1.2s var(--ease-out-expo) 0.65s both paused;
+    transition: none !important;
+    filter: none !important;
+    transform: none !important;
+}
+main > section:first-of-type p[data-animate="fade-down"].is-visible {
+    animation-play-state: running;
+}
+
+/* Eyebrow label: slide from left */
+main > section:first-of-type span[data-animate="fade-down"] {
+    opacity: 0;
+    animation: lux-eyebrow-slide 0.9s var(--ease-out-expo) 0.1s both paused;
+    transition: none !important;
+    filter: none !important;
+    transform: none !important;
+}
+main > section:first-of-type span[data-animate="fade-down"].is-visible {
+    animation-play-state: running;
+}
+
+/* CTA button group: spring-pop */
+main > section:first-of-type div[data-animate="fade-down"] {
+    opacity: 0;
+    animation: lux-cta-pop 1s cubic-bezier(0.34, 1.56, 0.64, 1) 0.95s both paused;
+    transition: none !important;
+    filter: none !important;
+    transform: none !important;
+}
+main > section:first-of-type div[data-animate="fade-down"].is-visible {
+    animation-play-state: running;
+}
+
+/* Hero image: slide-in from right */
+main > section:first-of-type [data-animate="slide-left"] {
+    animation: lux-slide-from-right 1.4s var(--ease-out-expo) 0.4s both paused;
+}
+main > section:first-of-type [data-animate="slide-left"].is-visible {
+    animation-play-state: running;
+}
+
+/* --- Enhanced split-char animations (character-by-character headings) --- */
+.hero-h1-home .split-char,
+.hero-h1-about .split-char,
+.hero-h1-services .split-char,
+.hero-h1-bookings .split-char {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(40px) skewY(3deg);
+    filter: blur(4px);
+    transition:
+        opacity 0.7s var(--ease-out-expo),
+        transform 0.7s var(--ease-out-expo),
+        filter 0.6s ease-out;
+}
+.hero-h1-home.is-visible .split-char,
+.hero-h1-about.is-visible .split-char,
+.hero-h1-services.is-visible .split-char,
+.hero-h1-bookings.is-visible .split-char {
+    opacity: 1;
+    transform: translateY(0) skewY(0);
+    filter: blur(0);
+}
+
+/* --- All hero subtitles — cinematic blur-in --- */
+.hero-sub-home, .hero-sub-promo, .hero-sub-about,
+.hero-sub-services, .hero-sub-collection,
+.hero-sub-bookings, .hero-sub-contact {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(20px);
+    transition:
+        opacity 1.1s var(--ease-out-expo),
+        filter 1.1s ease-out,
+        transform 1.1s var(--ease-out-expo);
+    transition-delay: 0.5s;
+}
+.hero-sub-home.is-visible, .hero-sub-promo.is-visible, .hero-sub-about.is-visible,
+.hero-sub-services.is-visible, .hero-sub-collection.is-visible,
+.hero-sub-bookings.is-visible, .hero-sub-contact.is-visible {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+}
+
+/* ==========================================================================
+   HOME PAGE HERO — Right Side Single-Image Animated Composition
+   ========================================================================== */
+
+/* --- Background Image: slow pan/zoom --- */
+@keyframes heroBgPan {
+    0%   { transform: scale(1.08) translate(0, 0); }
+    50%  { transform: scale(1.12) translate(-1.5%, -1%); }
+    100% { transform: scale(1.08) translate(0, 0); }
+}
+.hero-bg-img {
+    animation: heroBgPan 14s ease-in-out infinite;
+    will-change: transform;
+}
+
+/* --- Radial glow pulse behind background --- */
+@keyframes heroGlowPulse {
+    0%, 100% { box-shadow: inset 0 0 60px 20px rgba(200, 169, 126, 0.08); opacity: 0.6; }
+    50%      { box-shadow: inset 0 0 120px 40px rgba(200, 169, 126, 0.18); opacity: 1; }
+}
+.hero-glow-pulse {
+    animation: heroGlowPulse 5s ease-in-out infinite;
+    will-change: box-shadow, opacity;
+}
+
+/* --- Gold decorative rings breathing --- */
+@keyframes heroRingBreathe {
+    0%, 100% { opacity: 0.4; transform: scale(1); }
+    50%      { opacity: 0.9; transform: scale(1.015); }
+}
+.hero-ring-outer {
+    animation: heroRingBreathe 4s ease-in-out infinite;
+}
+.hero-ring-inner {
+    animation: heroRingBreathe 4s ease-in-out 0.7s infinite;
+}
+
+/* --- Gold corner accents fade in/out alternating --- */
+@keyframes heroCornerPulse {
+    0%, 100% { opacity: 0.4; }
+    50%      { opacity: 1; }
+}
+.hero-corner-tr,
+.hero-corner-bl {
+    animation: heroCornerPulse 3s ease-in-out infinite;
+}
+.hero-corner-tl,
+.hero-corner-br {
+    animation: heroCornerPulse 3s ease-in-out 1.5s infinite;
+}
+
+/* --- Main portrait: entrance reveal + continuous gentle float --- */
+@keyframes heroPortraitReveal {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.94);
+        filter: blur(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+@keyframes heroPortraitFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    33%      { transform: translateY(-10px) rotate(0.3deg); }
+    66%      { transform: translateY(-6px) rotate(-0.3deg); }
+}
+.hero-main-portrait {
+    animation:
+        heroPortraitReveal 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both,
+        heroPortraitFloat 7s ease-in-out 2.2s infinite;
+    will-change: transform;
+}
+
+/* --- Portrait inner image: subtle zoom on hover --- */
+.hero-portrait-img {
+    transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hero-main-portrait:hover .hero-portrait-img {
+    transform: scale(1.06);
+}
+
+/* --- Background frame: always visible, just a subtle scale entrance (no opacity fade) --- */
+@keyframes heroBgFrameReveal {
+    from { transform: scale(0.97); }
+    to   { transform: scale(1); }
+}
+.hero-bg-frame {
+    opacity: 1; /* always visible immediately */
+    animation: heroBgFrameReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* --- Sleep Quality Badge: entrance + independent float --- */
+@keyframes heroBadgeReveal {
+    from { opacity: 0; transform: translateX(20px) translateY(10px) scale(0.9); }
+    to   { opacity: 1; transform: translateX(0) translateY(0) scale(1); }
+}
+@keyframes heroBadgeFloat {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+}
+.hero-badge {
+    animation:
+        heroBadgeReveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) 1.4s both,
+        heroBadgeFloat 5s ease-in-out 2.5s infinite;
+}
+
+/* --- Stars pill: entrance + independent float (offset phase) --- */
+@keyframes heroStarsReveal {
+    from { opacity: 0; transform: translateX(15px) scale(0.85); }
+    to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+@keyframes heroStarsFloat {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-6px); }
+}
+.hero-stars-pill {
+    animation:
+        heroStarsReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) 1.7s both,
+        heroStarsFloat 5s ease-in-out 3s infinite;
+}
+
+/* --- Floating Accent Image Cards --- */
+@keyframes heroAccentReveal1 {
+    from { opacity: 0; transform: translateX(-24px) translateY(16px) scale(0.88) rotate(-3deg); filter: blur(6px); }
+    to   { opacity: 1; transform: translateX(0) translateY(0) scale(1) rotate(0deg);            filter: blur(0); }
+}
+@keyframes heroAccentReveal2 {
+    from { opacity: 0; transform: translateX(-20px) translateY(-16px) scale(0.88) rotate(4deg); filter: blur(6px); }
+    to   { opacity: 1; transform: translateX(0) translateY(0) scale(1) rotate(0deg);             filter: blur(0); }
+}
+@keyframes heroAccentFloat1 {
+    0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+    50%      { transform: translateY(-10px) rotate(0deg); }
+}
+@keyframes heroAccentFloat2 {
+    0%, 100% { transform: translateY(0) rotate(1.5deg); }
+    50%      { transform: translateY(-8px) rotate(0deg); }
+}
+
+.hero-accent-img-1 {
+    animation:
+        heroAccentReveal1 1s cubic-bezier(0.16, 1, 0.3, 1) 1.8s both,
+        heroAccentFloat1 6s ease-in-out 3s infinite;
+}
+.hero-accent-img-2 {
+    animation:
+        heroAccentReveal2 1s cubic-bezier(0.16, 1, 0.3, 1) 2.1s both,
+        heroAccentFloat2 5s ease-in-out 3.5s infinite;
+}
+
+/* Subtle zoom on hover for accent images */
+.hero-accent-img-inner {
+    transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hero-accent-img:hover .hero-accent-img-inner {
+    transform: scale(1.1);
+}
+
+/* ==========================================================================
+   HOME PAGE HERO — Full-Width Background + Particle Animation System
+   ========================================================================== */
+
+/* --- Background image: slow zoom out (Ken Burns) --- */
+@keyframes heroSectionBgZoom {
+    0%   { transform: scale(1.08) translateX(0); }
+    50%  { transform: scale(1.12) translateX(-1%); }
+    100% { transform: scale(1.08) translateX(0); }
+}
+.hero-section-bg-img {
+    animation: heroSectionBgZoom 20s ease-in-out infinite;
+    will-change: transform;
+}
+
+/* --- Shimmer diagonal sweep across the section --- */
+@keyframes heroShimmerSweep {
+    0%   { transform: translateX(-100%) skewX(-15deg); opacity: 0; }
+    10%  { opacity: 0.4; }
+    40%  { opacity: 0.15; }
+    60%  { opacity: 0; }
+    100% { transform: translateX(200%) skewX(-15deg); opacity: 0; }
+}
+.hero-shimmer-sweep {
+    background: linear-gradient(
+        105deg,
+        transparent 30%,
+        rgba(200, 169, 126, 0.15) 50%,
+        transparent 70%
+    );
+    animation: heroShimmerSweep 8s ease-in-out 2s infinite;
+    will-change: transform;
+}
+
+/* --- Ambient orbs: slow pulse --- */
+@keyframes heroOrbPulse {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50%      { opacity: 1;   transform: scale(1.08); }
+}
+.hero-orb-1 { animation: heroOrbPulse 8s ease-in-out infinite; }
+.hero-orb-2 { animation: heroOrbPulse 8s ease-in-out 3s infinite; }
+
+/* --- Floating particles: gold dust rising --- */
+@keyframes heroParticleRise {
+    0%   { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+    10%  { opacity: 1; }
+    80%  { opacity: 0.6; }
+    100% { transform: translateY(-80vh) translateX(var(--drift, 20px)) scale(0.4); opacity: 0; }
+}
+
+.hero-particle {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200, 169, 126, 0.7) 0%, rgba(200, 169, 126, 0) 70%);
+    animation: heroParticleRise var(--duration, 10s) ease-in var(--delay, 0s) infinite;
+    will-change: transform, opacity;
+}
+
+.hero-p1 {
+    width: 8px; height: 8px;
+    bottom: 10%; left: 15%;
+    --duration: 12s; --delay: 0s; --drift: 30px;
+}
+.hero-p2 {
+    width: 5px; height: 5px;
+    bottom: 20%; left: 30%;
+    --duration: 9s; --delay: 2s; --drift: -20px;
+}
+.hero-p3 {
+    width: 10px; height: 10px;
+    bottom: 5%; left: 50%;
+    --duration: 14s; --delay: 1s; --drift: 15px;
+    background: radial-gradient(circle, rgba(200, 169, 126, 0.5) 0%, transparent 70%);
+}
+.hero-p4 {
+    width: 6px; height: 6px;
+    bottom: 15%; left: 65%;
+    --duration: 11s; --delay: 3s; --drift: -25px;
+}
+.hero-p5 {
+    width: 4px; height: 4px;
+    bottom: 30%; left: 80%;
+    --duration: 8s; --delay: 1.5s; --drift: 10px;
+}
+.hero-p6 {
+    width: 12px; height: 12px;
+    bottom: 8%; left: 40%;
+    --duration: 16s; --delay: 4s; --drift: -30px;
+    background: radial-gradient(circle, rgba(200, 169, 126, 0.35) 0%, transparent 70%);
+}
+
+/* ==========================================================================
+   CINEMATIC FULL-BLEED HERO — New Design CSS
+   ========================================================================== */
+
+/* --- Hero overlay: reliable rgba gradient (no Tailwind arbitrary colors) --- */
+.new-hero-overlay {
+    /* Left: very dark for text readability → right: near-transparent to reveal image */
+    background:
+        linear-gradient(to right,
+            rgba(0, 0, 0, 0.88) 0%,
+            rgba(0, 0, 0, 0.72) 30%,
+            rgba(0, 0, 0, 0.45) 55%,
+            rgba(0, 0, 0, 0.18) 75%,
+            rgba(0, 0, 0, 0.10) 100%
+        ),
+        /* top + bottom vignette */
+        linear-gradient(to bottom,
+            rgba(0, 0, 0, 0.35) 0%,
+            transparent 30%,
+            transparent 70%,
+            rgba(0, 0, 0, 0.50) 100%
+        );
+}
+
+/* --- Background image: Ken Burns slow zoom --- */
+@keyframes newHeroBgZoom {
+    0%   { transform: scale(1.06) translateX(0); }
+    50%  { transform: scale(1.10) translateX(-1.5%); }
+    100% { transform: scale(1.06) translateX(0); }
+}
+.new-hero-bg {
+    animation: newHeroBgZoom 22s ease-in-out infinite;
+    will-change: transform;
+}
+
+/* --- Shimmer diagonal sweep --- */
+@keyframes newHeroShimmer {
+    0%   { transform: translateX(-120%) skewX(-12deg); opacity: 0; }
+    8%   { opacity: 1; }
+    50%  { opacity: 0.3; }
+    100% { transform: translateX(220%) skewX(-12deg); opacity: 0; }
+}
+.new-hero-shimmer {
+    background: linear-gradient(
+        105deg,
+        transparent 25%,
+        rgba(200, 169, 126, 0.12) 50%,
+        transparent 75%
+    );
+    animation: newHeroShimmer 10s ease-in-out 1.5s infinite;
+}
+
+/* --- Floating gold particles --- */
+@keyframes newHeroParticle {
+    0%   { transform: translateY(0) translateX(0) scale(1);   opacity: 0; }
+    10%  { opacity: 0.8; }
+    80%  { opacity: 0.5; }
+    100% { transform: translateY(-90vh) translateX(var(--np-drift, 20px)) scale(0.3); opacity: 0; }
+}
+.new-hero-particle {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,169,126,0.8) 0%, rgba(200,169,126,0) 70%);
+    animation: newHeroParticle var(--np-dur, 12s) ease-in var(--np-delay, 0s) infinite;
+}
+.nhp-1 { width: 6px;  height: 6px;  bottom: 10%; left: 10%; --np-dur: 13s; --np-delay: 0s;   --np-drift:  25px; }
+.nhp-2 { width: 4px;  height: 4px;  bottom: 20%; left: 25%; --np-dur: 9s;  --np-delay: 2s;   --np-drift: -18px; }
+.nhp-3 { width: 9px;  height: 9px;  bottom: 5%;  left: 45%; --np-dur: 15s; --np-delay: 1s;   --np-drift:  12px; }
+.nhp-4 { width: 5px;  height: 5px;  bottom: 14%; left: 62%; --np-dur: 11s; --np-delay: 3.5s; --np-drift: -22px; }
+.nhp-5 { width: 3px;  height: 3px;  bottom: 30%; left: 78%; --np-dur: 8s;  --np-delay: 1.5s; --np-drift:  14px; }
+.nhp-6 { width: 11px; height: 11px; bottom: 8%;  left: 38%; --np-dur: 17s; --np-delay: 4s;   --np-drift: -28px; background: radial-gradient(circle, rgba(200,169,126,0.4) 0%, transparent 70%); }
+.nhp-7 { width: 7px;  height: 7px;  bottom: 22%; left: 55%; --np-dur: 10s; --np-delay: 2.5s; --np-drift:  20px; }
+
+/* --- Eyebrow line expand + text fade in --- */
+@keyframes newHeroLineExpand {
+    from { width: 0; opacity: 0; }
+    to   { width: 3rem; opacity: 1; }
+}
+@keyframes newHeroEyebrowFade {
+    from { opacity: 0; transform: translateX(-16px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+.new-hero-eyebrow {
+    opacity: 0;
+    animation: newHeroEyebrowFade 0.8s var(--ease-out-expo) 0.3s both;
+}
+.new-hero-line {
+    width: 0;
+    animation: newHeroLineExpand 0.9s var(--ease-out-expo) 0.2s both;
+}
+
+/* --- Heading lines: word-by-word stagger reveal --- */
+@keyframes newHeroWordRise {
+    from { opacity: 0; transform: translateY(45px); filter: blur(6px); }
+    to   { opacity: 1; transform: translateY(0);    filter: blur(0); }
+}
+.new-hero-word { display: block; }
+.nhw-1 { opacity: 0; animation: newHeroWordRise 1.1s var(--ease-out-expo) 0.5s both; }
+.nhw-2 { opacity: 0; animation: newHeroWordRise 1.1s var(--ease-out-expo) 0.75s both; }
+.nhw-3 { opacity: 0; animation: newHeroWordRise 1.1s var(--ease-out-expo) 1.0s both; }
+
+/* --- Subtitle fade-blur --- */
+@keyframes newHeroSubFade {
+    from { opacity: 0; transform: translateY(20px); filter: blur(8px); }
+    to   { opacity: 1; transform: translateY(0);    filter: blur(0); }
+}
+.new-hero-sub {
+    animation: newHeroSubFade 1s var(--ease-out-expo) 1.25s both;
+}
+
+/* --- CTA buttons spring pop --- */
+@keyframes newHeroCTAPop {
+    from { opacity: 0; transform: translateY(24px) scale(0.93); }
+    65%  { transform: translateY(-4px) scale(1.02); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.new-hero-cta {
+    animation: newHeroCTAPop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 1.55s both;
+}
+
+/* --- Stats row slide up --- */
+@keyframes newHeroStatsRise {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+.new-hero-stats {
+    animation: newHeroStatsRise 0.9s var(--ease-out-expo) 1.8s both;
+}
+
+/* --- Image mosaic: main card entrance + float --- */
+@keyframes newHeroImgMainReveal {
+    from { opacity: 0; transform: translateY(50px) translateX(30px) scale(0.92); filter: blur(8px); }
+    to   { opacity: 1; transform: translateY(-50%) translateX(0) scale(1); filter: blur(0); }
+}
+@keyframes newHeroImgFloat {
+    0%, 100% { transform: translateY(-50%) translateY(0px); }
+    50%      { transform: translateY(-50%) translateY(-14px); }
+}
+.new-hero-img-main {
+    animation:
+        newHeroImgMainReveal 1.4s var(--ease-out-expo) 0.6s both,
+        newHeroImgFloat 7s ease-in-out 2.5s infinite;
+}
+
+/* --- Small image card 1 entrance + float --- */
+@keyframes newHeroSm1Reveal {
+    from { opacity: 0; transform: translateX(-30px) translateY(-20px) scale(0.9) rotate(-3deg); filter: blur(6px); }
+    to   { opacity: 1; transform: translateX(0) translateY(0) scale(1) rotate(0deg); filter: blur(0); }
+}
+@keyframes newHeroSm1Float {
+    0%, 100% { transform: translateY(0) rotate(-1deg); }
+    50%      { transform: translateY(-10px) rotate(0deg); }
+}
+.new-hero-img-sm1 {
+    animation:
+        newHeroSm1Reveal 1.1s var(--ease-out-expo) 1.0s both,
+        newHeroSm1Float 6s ease-in-out 2.5s infinite;
+}
+
+/* --- Small image card 2 entrance + float --- */
+@keyframes newHeroSm2Reveal {
+    from { opacity: 0; transform: translateX(-25px) translateY(20px) scale(0.9) rotate(3deg); filter: blur(6px); }
+    to   { opacity: 1; transform: translateX(0) translateY(0) scale(1) rotate(0deg); filter: blur(0); }
+}
+@keyframes newHeroSm2Float {
+    0%, 100% { transform: translateY(0) rotate(1deg); }
+    50%      { transform: translateY(-8px) rotate(0deg); }
+}
+.new-hero-img-sm2 {
+    animation:
+        newHeroSm2Reveal 1.1s var(--ease-out-expo) 1.2s both,
+        newHeroSm2Float 5s ease-in-out 3s infinite;
+}
+
+/* --- Decorative gold ring pulse --- */
+@keyframes newHeroRingPulse {
+    0%, 100% { opacity: 0.3; }
+    50%      { opacity: 0.7; }
+}
+.new-hero-ring {
+    animation: newHeroRingPulse 3.5s ease-in-out 2s infinite;
+}
+
+/* --- Hover zoom on mosaic images --- */
+.new-hero-img-zoom {
+    transition: transform 1.2s var(--ease-out-expo);
+}
+.new-hero-img-main:hover .new-hero-img-zoom,
+.new-hero-img-sm1:hover .new-hero-img-zoom,
+.new-hero-img-sm2:hover .new-hero-img-zoom {
+    transform: scale(1.07);
+}
+
+/* --- Floating badge entrance + float --- */
+@keyframes newHeroBadgeIn {
+    from { opacity: 0; transform: translateY(16px) scale(0.88); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes newHeroBadgeFloat {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+}
+.new-hero-badge {
+    animation:
+        newHeroBadgeIn 0.8s var(--ease-out-expo) 1.9s both,
+        newHeroBadgeFloat 5s ease-in-out 3s infinite;
+}
+
+/* --- Stars pill entrance + float (offset) --- */
+@keyframes newHeroStarsIn {
+    from { opacity: 0; transform: translateX(14px) scale(0.85); }
+    to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+@keyframes newHeroStarsFloat {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-6px); }
+}
+.new-hero-stars {
+    animation:
+        newHeroStarsIn 0.8s var(--ease-out-expo) 2.1s both,
+        newHeroStarsFloat 5s ease-in-out 3.5s infinite;
+}
+
+/* --- Scroll indicator bounce --- */
+@keyframes newHeroScrollBounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); opacity: 0.4; }
+    50%      { transform: translateX(-50%) translateY(6px); opacity: 1; }
+}
+.new-hero-scroll {
+    animation: newHeroScrollBounce 2s ease-in-out 3s infinite;
+}
+@keyframes newHeroScrollLineGrow {
+    from { transform: scaleY(0); transform-origin: top; opacity: 0; }
+    to   { transform: scaleY(1); transform-origin: top; opacity: 1; }
+}
+.new-hero-scroll-line {
+    animation: newHeroScrollLineGrow 1s var(--ease-out-expo) 2.5s both;
+}
+
+/* ==========================================================================
+   NEW HERO VISIBILITY OVERRIDES — Light Mode (Default) & Dark Mode
+   ========================================================================== */
+
+/* --- Light Mode (Default) --- */
+.new-hero .new-hero-eyebrow span {
+    color: #8D7355 !important;
+}
+.new-hero h1.font-heading {
+    color: #1F2E37 !important;
+}
+.new-hero h1.font-heading .new-hero-word.nhw-1,
+.new-hero h1.font-heading .new-hero-word.nhw-2 {
+    color: #1F2E37 !important;
+}
+.new-hero h1.font-heading .new-hero-word.nhw-3 {
+    color: #B28F60 !important;
+}
+.new-hero .new-hero-sub {
+    color: #5C748D !important;
+}
+.new-hero .new-hero-stats div {
+    color: #1F2E37 !important;
+}
+.new-hero .new-hero-stats div.text-white {
+    color: #1F2E37 !important;
+}
+.new-hero .new-hero-stats div.text-white\/40 {
+    color: #5C748D !important;
+}
+.new-hero .new-hero-stats .w-px.h-10 {
+    background-color: rgba(92, 116, 141, 0.18) !important;
+}
+.new-hero .new-hero-stats {
+    border-color: rgba(92, 116, 141, 0.18) !important;
+}
+.new-hero .new-hero-cta a:last-child {
+    border-color: rgba(31, 46, 55, 0.25) !important;
+    color: #1F2E37 !important;
+}
+.new-hero .new-hero-cta a:last-child:hover {
+    background-color: rgba(31, 46, 55, 0.05) !important;
+}
+.new-hero .new-hero-scroll span {
+    color: rgba(31, 46, 55, 0.4) !important;
+}
+.new-hero .new-hero-scroll-line {
+    background: linear-gradient(to bottom, rgba(31, 46, 55, 0.3), transparent) !important;
+}
+
+/* --- Dark Mode (HTML element has .dark class) --- */
+.dark .new-hero .new-hero-eyebrow span {
+    color: #C8A97E !important;
+}
+.dark .new-hero h1.font-heading {
+    color: #ffffff !important;
+}
+.dark .new-hero h1.font-heading .new-hero-word.nhw-1,
+.dark .new-hero h1.font-heading .new-hero-word.nhw-2 {
+    color: #ffffff !important;
+}
+.dark .new-hero h1.font-heading .new-hero-word.nhw-3 {
+    color: #C8A97E !important;
+}
+.dark .new-hero .new-hero-sub {
+    color: rgba(255, 255, 255, 0.65) !important;
+}
+.dark .new-hero .new-hero-stats div {
+    color: #ffffff !important;
+}
+.dark .new-hero .new-hero-stats div.text-white {
+    color: #ffffff !important;
+}
+.dark .new-hero .new-hero-stats div.text-white\/40 {
+    color: rgba(255, 255, 255, 0.4) !important;
+}
+.dark .new-hero .new-hero-stats .w-px.h-10 {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+}
+.dark .new-hero .new-hero-stats {
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+.dark .new-hero .new-hero-cta a:last-child {
+    border-color: rgba(255, 255, 255, 0.25) !important;
+    color: #ffffff !important;
+}
+.dark .new-hero .new-hero-cta a:last-child:hover {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+}
+.dark .new-hero .new-hero-scroll span {
+    color: rgba(255, 255, 255, 0.3) !important;
+}
+.dark .new-hero .new-hero-scroll-line {
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.3), transparent) !important;
+}
+
+/* --- Subpage Hero Text Overrides (force white text for headings & descriptions) --- */
+.subpage-hero h1,
+.subpage-hero h1.font-heading,
+.subpage-hero .font-heading,
+.subpage-hero h2,
+.subpage-hero h3 {
+    color: #ffffff !important;
+}
+
+.subpage-hero p,
+.subpage-hero .text-gray-300,
+.subpage-hero .text-orange-100 {
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+

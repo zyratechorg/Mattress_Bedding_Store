@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customization Services | Somnus</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛌</text></svg>">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        orange: {
+                            50: '#FBFBF9',  // Cozy Soft Off-White
+                            100: '#F4EFEA', // Creamy Warm Sand
+                            200: '#E6DED4', // Oatmeal/Warm Taupe
+                            300: '#C7BDB1', // Soft Gray-Brown
+                            400: '#8A9BA8', // Calm Slate Blue/Gray
+                            500: '#5C748D', // Soft Muted Blue
+                            600: '#2C3E50', // Premium Deep Sleep Slate Blue
+                            700: '#1F2D3D', // Cozy Midnight Navy
+                            800: '#131C27', // Deep Navy
+                            900: '#0B1017', // Pitch Dark Sleep Blue
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 dark:bg-black text-gray-800 dark:text-gray-100 antialiased transition-colors duration-300">
+
+    <!-- Header / Navbar -->
+    <header class="fixed top-0 w-full z-50 bg-white/90 dark:bg-black/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 h-[60px] flex items-center">
+        <div class="container mx-auto px-4 md:px-6 w-full flex justify-between items-center">
+            
+            <a href="index.html" class="flex items-center gap-2 group">
+                <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-orange-600 transform group-hover:scale-105 transition-transform duration-300">
+                    <path d="M4 24V12C4 10.8954 4.89543 10 6 10H26C27.1046 10 28 10.8954 28 12V24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M4 17H28" stroke="currentColor" stroke-width="2"/>
+                    <rect x="7" y="12" width="8" height="4" rx="1" fill="currentColor"/>
+                    <rect x="17" y="12" width="8" height="4" rx="1" fill="currentColor"/>
+                </svg>
+                <span class="font-heading text-xl md:text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Somnus</span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden xl:flex items-center">
+                <a href="index.html" class="nav-link text-gray-600 dark:text-gray-300 hover:text-orange-600 font-medium">Home</a>
+                <a href="home-2.html" class="nav-link text-gray-600 dark:text-gray-300 hover:text-orange-600 font-medium">Promotions</a>
+                <a href="about.html" class="nav-link text-gray-600 dark:text-gray-300 hover:text-orange-600 font-medium">About</a>
+                <a href="services.html" class="nav-link text-orange-600 font-semibold">Services</a>
+                <a href="events.html" class="nav-link text-gray-600 dark:text-gray-300 hover:text-orange-600 font-medium">Consultations</a>
+            <a href="contact.html" class="nav-link text-gray-600 dark:text-gray-300 hover:text-orange-600 font-medium">Contact</a>
+            </nav>
+
+            <!-- Actions -->
+            <div class="flex items-center gap-4">
+                <button onclick="toggleTheme()" class="w-10 h-10 flex items-center justify-center text-gray-600 dark:text-gray-300 hover:text-orange-600 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                    <i class="fa-solid fa-moon dark:hidden text-lg"></i>
+                    <i class="fa-solid fa-sun hidden dark:block text-lg"></i>
+                </button>
+                <button onclick="toggleRTL()" class="w-10 h-10 flex items-center justify-center text-gray-600 dark:text-gray-300 hover:text-orange-600 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" aria-label="Toggle RTL/LTR">
+                    <span class="rtl-icon-ltr font-bold text-xs">RTL</span>
+                    <span class="rtl-icon-rtl hidden font-bold text-xs">LTR</span>
+                </button>
+                <div class="hidden xl:flex gap-3 ml-4">
+                    <a href="login.html" class="border border-orange-600 text-orange-600 hover:bg-orange-600 hover:text-white dark:hover:text-white font-medium text-sm px-4 h-10 flex items-center justify-center rounded-md transition-colors shadow-sm">Login</a>
+                    <a href="signup.html" class="bg-orange-600 hover:bg-orange-700 text-white font-medium text-sm px-4 h-10 flex items-center justify-center rounded-md transition-colors shadow-sm">Sign Up</a>
+                </div>
+                
+                <button onclick="toggleMobileMenu()" class="xl:hidden text-gray-600 dark:text-gray-300 p-2 text-2xl focus:outline-none">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div id="mobile-overlay" class="hidden fixed inset-0 bg-black/50 z-40 transition-opacity" onclick="toggleMobileMenu()"></div>
+    
+    <div id="mobile-menu" class="fixed inset-y-0 left-0 w-64 bg-white dark:bg-black z-50 transform -translate-x-full transition-transform duration-300 ease-in-out shadow-2xl overflow-y-auto">
+        <div class="p-6 border-b border-gray-200 dark:border-gray-800 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-orange-600 transform group-hover:scale-105 transition-transform duration-300">
+                    <path d="M4 24V12C4 10.8954 4.89543 10 6 10H26C27.1046 10 28 10.8954 28 12V24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M4 17H28" stroke="currentColor" stroke-width="2"/>
+                    <rect x="7" y="12" width="8" height="4" rx="1" fill="currentColor"/>
+                    <rect x="17" y="12" width="8" height="4" rx="1" fill="currentColor"/>
+                </svg>
+                <span class="font-heading text-xl font-bold text-gray-900 dark:text-white">Somnus</span>
+            </a>
+            <button onclick="toggleMobileMenu()" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 focus:outline-none">
+                <i class="fa-solid fa-xmark text-2xl"></i>
+            </button>
+        </div>
+        <nav class="p-4 flex flex-col space-y-2">
+            <a href="index.html" class="nav-link block px-4 py-3 rounded-md text-gray-700 dark:text-gray-200 hover:bg-orange-50 dark:hover:bg-gray-800 hover:text-orange-600 font-medium transition-colors">Home</a>
+            <a href="home-2.html" class="nav-link block px-4 py-3 rounded-md text-gray-700 dark:text-gray-200 hover:bg-orange-50 dark:hover:bg-gray-800 hover:text-orange-600 font-medium transition-colors">Promotions</a>
+            <a href="about.html" class="nav-link block px-4 py-3 rounded-md text-gray-700 dark:text-gray-200 hover:bg-orange-50 dark:hover:bg-gray-800 hover:text-orange-600 font-medium transition-colors">About</a>
+            <a href="services.html" class="nav-link block px-4 py-3 rounded-md text-orange-600 bg-orange-50 dark:bg-gray-900 font-semibold transition-colors">Services</a>
+            <a href="events.html" class="nav-link block px-4 py-3 rounded-md text-gray-700 dark:text-gray-200 hover:bg-orange-50 dark:hover:bg-gray-800 hover:text-orange-600 font-medium transition-colors">Consultations</a>
+            <a href="contact.html" class="nav-link block px-4 py-3 rounded-md text-gray-700 dark:text-gray-200 hover:bg-orange-50 dark:hover:bg-gray-800 hover:text-orange-600 font-medium transition-colors">Contact</a>
+            <div class="h-px bg-gray-200 dark:bg-gray-900 my-4 mx-4"></div>
+            <button onclick="toggleRTL()" class="flex items-center gap-3 px-4 py-3 rounded-md text-gray-700 dark:text-gray-200 hover:bg-orange-50 dark:hover:bg-gray-800 hover:text-orange-600 font-medium transition-colors w-full">
+                <i class="fa-solid fa-right-left text-sm"></i>
+                <span class="rtl-icon-ltr">Switch to RTL</span>
+                <span class="rtl-icon-rtl hidden">Switch to LTR</span>
+            </button>
+            <div class="flex flex-col gap-3 mx-4 mb-4">
+                <a href="login.html" class="block w-full py-3 border border-orange-600 text-orange-600 hover:bg-orange-600 hover:text-white dark:hover:text-white font-medium text-center rounded-md transition-colors shadow-sm">Login</a>
+                <a href="signup.html" class="block w-full py-3 bg-orange-600 hover:bg-orange-700 text-white font-medium text-center rounded-md transition-colors shadow-sm">Sign Up</a>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <main class="pt-[70px]">
+        
+        <!-- Services Header -->
+        <section class="relative text-white py-20 md:py-32 overflow-hidden border-b border-gray-200 dark:border-gray-800 subpage-hero">
+            <div class="absolute inset-0 z-0 pointer-events-none" style="background-image: url('https://images.unsplash.com/photo-1457369804613-52c61a468e7d?q=80&w=2000&auto=format&fit=crop'); background-size: cover; background-position: center;"></div>
+            <div class="absolute inset-0 z-0 bg-black/60 pointer-events-none"></div>
+            <div class="container mx-auto px-4 text-center relative z-10">
+                <h1 data-animate="fade-down" class="font-heading text-4xl md:text-5xl lg:text-6xl font-semibold mb-6">Custom Sleep Services</h1>
+                <p data-animate="fade-down" data-delay="200" class="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto">
+                    From personalized mattress customizations to white-glove home delivery, we make upgrading your sleep environment effortless.
+                </p>
+            </div>
+        </section>
+
+        <!-- Services Cards Section -->
+        <section class="py-20 bg-gray-50 dark:bg-black">
+            <div class="container mx-auto px-4 max-w-6xl">
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10 stagger-children">
+                    
+                    <!-- Photo Curation & Sorting -->
+                    <div data-animate="flip-up" class="bg-white dark:bg-gray-900 rounded-xl overflow-hidden shadow-sm border border-gray-100 dark:border-gray-700 hover-lift flex flex-col h-full">
+                        <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?q=80&w=600&auto=format&fit=crop" alt="Custom Mattress Fitting" class="w-full h-48 object-cover">
+                        <div class="p-8 flex flex-col flex-grow text-center">
+                            <h3 class="font-heading text-2xl font-semibold text-gray-900 dark:text-white mb-4">Custom Mattress Fitting</h3>
+                            <p class="text-gray-600 dark:text-gray-400 mb-6 flex-grow leading-relaxed">
+                                Get a mattress designed specifically for your body type, sleep style, and comfort preferences. We modify density layers, zoned pocket coils, and pillow-top plushness.
+                            </p>
+                            <div class="mt-auto">
+                                <a href="#startProject" class="inline-flex items-center justify-center w-full px-6 py-3 border border-orange-600 text-orange-600 font-bold rounded-md hover:bg-orange-600 hover:text-white dark:hover:text-white transition-colors">
+                                    Customize Your Bed
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bespoke Page Layout Design -->
+                    <div data-animate="flip-up" class="bg-white dark:bg-gray-900 rounded-xl overflow-hidden shadow-sm border border-gray-100 dark:border-gray-700 hover-lift flex flex-col h-full">
+                        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=600&auto=format&fit=crop" alt="Bedroom Ergonomics Consultation" class="w-full h-48 object-cover">
+                        <div class="p-8 flex flex-col flex-grow text-center">
+                            <h3 class="font-heading text-2xl font-semibold text-gray-900 dark:text-white mb-4">Bedroom Ergonomics Consultation</h3>
+                            <p class="text-gray-600 dark:text-gray-400 mb-6 flex-grow leading-relaxed">
+                                Schedule a session with our ergonomics specialist. We analyze your posture, sleeping position, and shoulder/hip pressure points to recommend the perfect setup.
+                            </p>
+                            <div class="mt-auto">
+                                <a href="events.html" class="inline-flex items-center justify-center w-full px-6 py-3 border border-orange-600 text-orange-600 font-bold rounded-md hover:bg-orange-600 hover:text-white dark:hover:text-white transition-colors">
+                                    Book Consultation
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Premium Printing & Binding -->
+                    <div data-animate="flip-up" class="bg-white dark:bg-gray-900 rounded-xl overflow-hidden shadow-sm border border-gray-100 dark:border-gray-700 hover-lift flex flex-col h-full">
+                        <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=600&auto=format&fit=crop" alt="Showroom Comfort Testing" class="w-full h-48 object-cover">
+                        <div class="p-8 flex flex-col flex-grow text-center">
+                            <h3 class="font-heading text-2xl font-semibold text-gray-900 dark:text-white mb-4">Showroom Comfort Testing</h3>
+                            <p class="text-gray-600 dark:text-gray-400 mb-6 flex-grow leading-relaxed">
+                                Visit our private showroom rooms to try our mattress collection in person. Every room is sanitarily prepared, offering a quiet space to test comfort levels.
+                            </p>
+                            <div class="mt-auto">
+                                <a href="events.html" class="inline-flex items-center justify-center w-full px-6 py-3 border border-orange-600 text-orange-600 font-bold rounded-md hover:bg-orange-600 hover:text-white dark:hover:text-white transition-colors">
+                                    Book a Visit
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gift Curation & Packaging -->
+                    <div data-animate="flip-up" class="bg-white dark:bg-gray-900 rounded-xl overflow-hidden shadow-sm border border-gray-100 dark:border-gray-700 hover-lift flex flex-col h-full">
+                        <img src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?q=80&w=600&auto=format&fit=crop" alt="White Glove Setup & Removal" class="w-full h-48 object-cover">
+                        <div class="p-8 flex flex-col flex-grow text-center">
+                            <h3 class="font-heading text-2xl font-semibold text-gray-900 dark:text-white mb-4">White Glove Setup & Removal</h3>
+                            <p class="text-gray-600 dark:text-gray-400 mb-6 flex-grow leading-relaxed">
+                                Enjoy a hassle-free delivery. Our logistics team brings the mattress into your home, sets up your bed frame, and takes away your old mattress for recycling.
+                            </p>
+                            <div class="mt-auto">
+                                <a href="#startProject" class="inline-flex items-center justify-center w-full px-6 py-3 border border-orange-600 text-orange-600 font-bold rounded-md hover:bg-orange-600 hover:text-white dark:hover:text-white transition-colors">
+                                    Schedule Delivery
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- The Creation Process -->
+        <section class="py-20 bg-orange-50/50 dark:bg-gray-950 border-y border-orange-100 dark:border-gray-800">
+            <div class="container mx-auto px-4 max-w-6xl">
+                <div class="text-center mb-16">
+                    <span data-animate="clip-reveal" class="text-orange-700 font-bold tracking-wider uppercase text-sm mb-4 block">Our Process</span>
+                    <h2 data-animate="clip-reveal" data-delay="150" class="font-heading text-3xl md:text-4xl font-semibold text-gray-900 dark:text-white mb-4">The Somnus Comfort Process</h2>
+                    <p data-animate="fade-down" data-delay="300" class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">From understanding your posture to setting up your new bed, we make the transition smooth and simple.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative stagger-children">
+                    <!-- Step 1 -->
+                    <div data-animate="flip-up" class="bg-white dark:bg-gray-900 p-8 rounded-xl shadow-sm border border-gray-100 dark:border-gray-800 relative z-10 text-center hover-lift flex flex-col h-full">
+                        <div class="w-12 h-12 bg-orange-600 text-white rounded-full flex items-center justify-center font-bold text-xl mx-auto mb-6 shadow-md">1</div>
+                        <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Postural Analysis</h4>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 flex-grow">Discuss your sleep habits, temperature preferences, and back pain areas with a comfort expert.</p>
+                    </div>
+                    <!-- Step 2 -->
+                    <div data-animate="flip-up" class="bg-white dark:bg-gray-900 p-8 rounded-xl shadow-sm border border-gray-100 dark:border-gray-800 relative z-10 text-center hover-lift flex flex-col h-full">
+                        <div class="w-12 h-12 bg-orange-600 text-white rounded-full flex items-center justify-center font-bold text-xl mx-auto mb-6 shadow-md">2</div>
+                        <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Custom Tuning</h4>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 flex-grow">We recommend specific gel foam densities, latex bounce profiles, and support coil zones.</p>
+                    </div>
+                    <!-- Step 3 -->
+                    <div data-animate="flip-up" class="bg-white dark:bg-gray-900 p-8 rounded-xl shadow-sm border border-gray-100 dark:border-gray-800 relative z-10 text-center hover-lift flex flex-col h-full">
+                        <div class="w-12 h-12 bg-orange-600 text-white rounded-full flex items-center justify-center font-bold text-xl mx-auto mb-6 shadow-md">3</div>
+                        <h4 class="font-semibold text-gray-900 dark:text-white mb-3">100-Night Trial</h4>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 flex-grow">Sleep on the mattress in your own home. Take 100 nights to let your body adjust and fine-tune its feel.</p>
+                    </div>
+                    <!-- Step 4 -->
+                    <div data-animate="flip-up" class="bg-white dark:bg-gray-900 p-8 rounded-xl shadow-sm border border-gray-100 dark:border-gray-800 relative z-10 text-center hover-lift flex flex-col h-full">
+                        <div class="w-12 h-12 bg-orange-600 text-white rounded-full flex items-center justify-center font-bold text-xl mx-auto mb-6 shadow-md">4</div>
+                        <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Lifetime Support</h4>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 flex-grow">Rest assured with our 10-year warranty, free adjustments, and recycling support.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Customization Options -->
+        <section class="py-20 bg-white dark:bg-black">
+            <div class="container mx-auto px-4 max-w-6xl">
+                <div class="text-center mb-16">
+                    <span data-animate="clip-reveal" class="text-orange-700 font-bold tracking-wider uppercase text-sm mb-4 block">Make It Yours</span>
+                    <h2 data-animate="clip-reveal" data-delay="150" class="font-heading text-3xl md:text-4xl font-semibold text-gray-900 dark:text-white mb-4">Customization Options</h2>
+                    <p data-animate="fade-down" data-delay="300" class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">Select the perfect materials and sizes to fit your bedroom layout and sleep preferences.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 stagger-children">
+                    <div data-animate="flip-up" class="bg-gray-50 dark:bg-gray-900 p-8 rounded-xl border border-gray-100 dark:border-gray-800 text-center hover-lift flex flex-col">
+                        <div class="text-orange-600 text-3xl mb-4"><i class="fa-solid fa-swatchbook"></i></div>
+                        <h4 class="font-semibold text-lg text-gray-900 dark:text-white mb-3">Mattress Dimensions</h4>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 flex-grow">We offer all standard mattress dimensions, as well as custom split-king or custom caravan layouts.</p>
+                        <ul class="text-sm text-gray-500 dark:text-gray-400 space-y-2 text-left bg-white dark:bg-black p-4 rounded-lg">
+                            <li><i class="fa-solid fa-check text-orange-500 mr-2"></i> Standard Twin/Full/Queen/King</li>
+                            <li><i class="fa-solid fa-check text-orange-500 mr-2"></i> Split King Configurations</li>
+                            <li><i class="fa-solid fa-check text-orange-500 mr-2"></i> Custom RV & Caravan Sizes</li>
+                        </ul>
+                    </div>
+                    <div data-animate="flip-up" class="bg-gray-50 dark:bg-gray-900 p-8 rounded-xl border border-gray-100 dark:border-gray-800 text-center hover-lift flex flex-col">
+                        <div class="text-orange-600 text-3xl mb-4"><i class="fa-solid fa-stamp"></i></div>
+                        <h4 class="font-semibold text-lg text-gray-900 dark:text-white mb-3">Comfort Feel</h4>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 flex-grow">Choose the exact firmness level for your mattress core. We also support dual-firmness setups.</p>
+                        <ul class="text-sm text-gray-500 dark:text-gray-400 space-y-2 text-left bg-white dark:bg-black p-4 rounded-lg">
+                            <li><i class="fa-solid fa-check text-orange-500 mr-2"></i> Plush Cloud Top (Soft)</li>
+                            <li><i class="fa-solid fa-check text-orange-500 mr-2"></i> Balanced Hybrid (Medium)</li>
+                            <li><i class="fa-solid fa-check text-orange-500 mr-2"></i> Support Latex (Firm)</li>
+                        </ul>
+                    </div>
+                    <div data-animate="flip-up" class="bg-gray-50 dark:bg-gray-900 p-8 rounded-xl border border-gray-100 dark:border-gray-800 text-center hover-lift flex flex-col">
+                        <div class="text-orange-600 text-3xl mb-4"><i class="fa-solid fa-file-lines"></i></div>
+                        <h4 class="font-semibold text-lg text-gray-900 dark:text-white mb-3">Cooling & Protectors</h4>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 flex-grow">Enhance your sleep environment with phase-change cooling fabrics and waterproof protectors.</p>
+                        <ul class="text-sm text-gray-500 dark:text-gray-400 space-y-2 text-left bg-white dark:bg-black p-4 rounded-lg">
+                            <li><i class="fa-solid fa-check text-orange-500 mr-2"></i> Cooling Gel Infusions</li>
+                            <li><i class="fa-solid fa-check text-orange-500 mr-2"></i> Organic Bamboo Cover</li>
+                            <li><i class="fa-solid fa-check text-orange-500 mr-2"></i> Waterproof Tencel Shield</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Memory Book Themes -->
+        <section class="py-20 bg-gray-50 dark:bg-gray-950 border-y border-gray-200 dark:border-gray-800">
+            <div class="container mx-auto px-4 max-w-6xl">
+                <div class="text-center mb-16">
+                    <span data-animate="clip-reveal" class="text-orange-700 font-bold tracking-wider uppercase text-sm mb-4 block">Collections</span>
+                    <h2 data-animate="clip-reveal" data-delay="150" class="font-heading text-3xl md:text-4xl font-semibold text-gray-900 dark:text-white mb-4">Our Mattress Types</h2>
+                    <p data-animate="fade-down" data-delay="300" class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">Choose a foundational build profile, and our engineers will customize the firmness layers to fit your posture.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 stagger-children">
+                    <div data-animate="flip-up" class="bg-white dark:bg-gray-900 rounded-xl overflow-hidden shadow-sm border border-gray-100 dark:border-gray-800 hover-lift">
+                        <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?q=80&w=600&auto=format&fit=crop" alt="Memory Foam Classic" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h4 class="font-semibold text-lg text-gray-900 dark:text-white mb-2">Memory Foam Classic</h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">Hugs your joints, isolates motion transfer, and relieves pressure. Ideal for side sleepers who love a contouring feel.</p>
+                        </div>
+                    </div>
+                    <div data-animate="flip-up" class="bg-white dark:bg-gray-900 rounded-xl overflow-hidden shadow-sm border border-gray-100 dark:border-gray-800 hover-lift">
+                        <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=600&auto=format&fit=crop" alt="The Serene Hybrid" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h4 class="font-semibold text-lg text-gray-900 dark:text-white mb-2">The Serene Hybrid</h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">Combines zoned pocket coils with cool memory foam layers. Offers responsiveness, active edge support, and excellent breathability.</p>
+                        </div>
+                    </div>
+                    <div data-animate="flip-up" class="bg-white dark:bg-gray-900 rounded-xl overflow-hidden shadow-sm border border-gray-100 dark:border-gray-800 hover-lift">
+                        <img src="https://images.unsplash.com/photo-1616046229478-9901c5536a45?q=80&w=600&auto=format&fit=crop" alt="The Organic Latex" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h4 class="font-semibold text-lg text-gray-900 dark:text-white mb-2">The Organic Latex</h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">Eco-friendly, chemical-free rubber latex that gives a buoyant bounce. Hypoallergenic, durable, and extremely cool to sleep on.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking & Ordering -->
+        <section class="py-20 bg-orange-600 text-white">
+            <div class="container mx-auto px-4 max-w-4xl text-center">
+                <span data-animate="clip-reveal" class="text-orange-200 font-bold tracking-wider uppercase text-sm mb-4 block">Get Started</span>
+                <h2 data-animate="clip-reveal" data-delay="150" class="font-heading text-3xl md:text-4xl font-semibold mb-6">How to Start Your Comfort Upgrade</h2>
+                <div data-animate="fade-down" data-delay="300" class="text-orange-50 text-lg leading-relaxed mb-10 space-y-4">
+                    <p>Every sleeper's body is unique, which is why we recommend speaking with a sleep consultant.</p>
+                    <p><strong>Step 1:</strong> Fill out the Inquiry form below or schedule a showroom comfort visit.<br>
+                    <strong>Step 2:</strong> A sleep specialist will reach out within 24 hours to coordinate your delivery window or custom options.<br>
+                    <strong>Step 3:</strong> Once scheduled, our white-glove crew delivers, installs your new bed, and recycles your old one.</p>
+                </div>
+                <div data-animate="fade-down" data-delay="450">
+                    <a href="#startProject" class="inline-flex items-center justify-center px-8 h-12 bg-white text-orange-600 font-bold rounded-full shadow-lg hover:bg-orange-50 transition-colors transform hover:-translate-y-1">Schedule a Consultation Below <i class="fa-solid fa-arrow-down ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+                <!-- New Unique Layout Section: Start Your Project -->
+        <section id="startProject" class="py-24 bg-gray-50 dark:bg-gray-900 relative overflow-hidden border-t border-gray-200 dark:border-gray-800">
+            <!-- Decorative Background Element -->
+            <div class="absolute -top-40 -right-40 w-96 h-96 bg-orange-50 dark:bg-orange-900/10 rounded-full blur-3xl opacity-70 pointer-events-none"></div>
+            
+            <div class="container mx-auto px-4 max-w-7xl">
+                <div class="flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
+                    
+                    <!-- Left: Asymmetrical Image Composition -->
+                    <div class="w-full lg:w-1/2 relative order-2 lg:order-1" data-animate="slide-right">
+                        <div class="relative z-10 rounded-3xl overflow-hidden shadow-2xl aspect-[4/5] max-w-md mx-auto lg:mx-0 border-8 border-white dark:border-gray-900 transform -rotate-3 hover:rotate-0 transition-transform duration-700">
+                            <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover" alt="Custom Bedding">
+                        </div>
+                        <!-- Floating Accent Card -->
+                        <div class="absolute -bottom-8 -right-4 lg:-right-12 bg-white dark:bg-gray-900 p-6 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-800 z-20 max-w-[240px] hidden md:block" data-animate="fade-up" data-delay="300">
+                            <div class="flex items-center gap-4 mb-3">
+                                <div class="w-12 h-12 bg-orange-100 dark:bg-orange-900/50 rounded-full flex items-center justify-center text-orange-600 text-xl">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                </div>
+                                <h4 class="font-bold text-gray-900 dark:text-white text-lg">Bespoke</h4>
+                            </div>
+                            <p class="text-xs text-gray-600 dark:text-gray-400 font-medium">Every mattress is uniquely tailored to your body.</p>
+                        </div>
+                    </div>
+
+                    <!-- Right: Typography & Timeline -->
+                    <div class="w-full lg:w-1/2 order-1 lg:order-2" data-animate="slide-left">
+                        <span class="inline-block px-4 py-1.5 rounded-full bg-orange-100 text-orange-600 font-bold tracking-widest uppercase text-xs mb-6 shadow-sm">Begin Your Journey</span>
+                        
+                        <h2 class="font-heading text-4xl md:text-5xl lg:text-6xl font-semibold text-gray-900 dark:text-white mb-10 leading-tight">
+                            Ready to preserve your legacy?
+                        </h2>
+                        
+                        <!-- Minimalist vertical steps -->
+                        <div class="space-y-8 mb-12 relative before:absolute before:inset-0 before:ml-6 before:-translate-x-px before:h-full before:w-0.5 before:bg-gradient-to-b before:from-orange-600 before:to-transparent">
+                            <!-- Step 1 -->
+                            <div class="relative flex items-center group">
+                                <div class="flex items-center justify-center w-12 h-12 rounded-full border-4 border-white dark:border-gray-900 bg-orange-600 text-white shadow-lg shrink-0 font-bold z-10 text-xl transition-transform group-hover:scale-110">1</div>
+                                <div class="ml-6 p-5 rounded-xl bg-white dark:bg-black border border-gray-100 dark:border-gray-800 shadow-sm w-full transition-shadow group-hover:shadow-md">
+                                    <h4 class="font-bold text-gray-900 dark:text-white mb-1 text-lg">Consultation</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Book a free comfort session to choose firmness layers.</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Step 2 -->
+                            <div class="relative flex items-center group">
+                                <div class="flex items-center justify-center w-12 h-12 rounded-full border-4 border-white dark:border-gray-900 bg-orange-200 text-orange-800 shadow shrink-0 font-bold z-10 text-xl transition-transform group-hover:scale-110">2</div>
+                                <div class="ml-6 p-5 rounded-xl bg-white/50 dark:bg-black/50 border border-gray-100 dark:border-gray-800 w-full transition-shadow group-hover:shadow-md">
+                                    <h4 class="font-bold text-gray-900 dark:text-white mb-1 text-lg">Curation</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Determine coil zones and cooling properties.</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Step 3 -->
+                            <div class="relative flex items-center group">
+                                <div class="flex items-center justify-center w-12 h-12 rounded-full border-4 border-white dark:border-gray-900 bg-orange-100 text-orange-600 shadow shrink-0 font-bold z-10 text-xl transition-transform group-hover:scale-110">3</div>
+                                <div class="ml-6 p-5 rounded-xl bg-white/50 dark:bg-black/50 border border-gray-100 dark:border-gray-800 w-full transition-shadow group-hover:shadow-md">
+                                    <h4 class="font-bold text-gray-900 dark:text-white mb-1 text-lg">Creation</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">We deliver, set up your bed, and recycle your old mattress.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <a href="mailto:hello@somnusbedding.com" class="inline-flex items-center justify-center bg-orange-600 hover:bg-orange-700 text-white font-bold px-10 h-14 rounded-full shadow-lg transition-all hover:shadow-orange-500/30 transform hover:-translate-y-1 w-full sm:w-auto text-lg">
+                            Email Us to Start <i class="fa-solid fa-arrow-right ml-3"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer - Global -->
+    <footer class="bg-white dark:bg-black text-gray-600 dark:text-gray-300 pt-16 pb-8 border-t border-gray-200 dark:border-gray-800 transition-colors duration-300 rtl:text-right">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 mb-12">
+                <!-- Brand Info -->
+                <div class="lg:col-span-4 lg:pr-8">
+                    <a href="index.html" class="flex items-center gap-2 mb-6 group">
+                        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-orange-600 transform group-hover:scale-105 transition-transform duration-300">
+                    <path d="M4 24V12C4 10.8954 4.89543 10 6 10H26C27.1046 10 28 10.8954 28 12V24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M4 17H28" stroke="currentColor" stroke-width="2"/>
+                    <rect x="7" y="12" width="8" height="4" rx="1" fill="currentColor"/>
+                    <rect x="17" y="12" width="8" height="4" rx="1" fill="currentColor"/>
+                </svg>
+                        <span class="font-heading text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Somnus</span>
+                    </a>
+                    <p class="text-gray-500 dark:text-gray-400 mb-6 text-sm leading-relaxed font-medium">
+                        Your sanctuary for deep, restorative sleep. Handcrafting premium mattresses and bedding accessories with eco-friendly materials.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-900 flex items-center justify-center text-gray-600 dark:text-gray-400 hover:bg-orange-600 hover:text-white dark:hover:text-white transition-all transform hover:-translate-y-1"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-900 flex items-center justify-center text-gray-600 dark:text-gray-400 hover:bg-orange-600 hover:text-white dark:hover:text-white transition-all transform hover:-translate-y-1"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-900 flex items-center justify-center text-gray-600 dark:text-gray-400 hover:bg-orange-600 hover:text-white dark:hover:text-white transition-all transform hover:-translate-y-1"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-900 flex items-center justify-center text-gray-600 dark:text-gray-400 hover:bg-orange-600 hover:text-white dark:hover:text-white transition-all transform hover:-translate-y-1"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="lg:col-span-2 lg:justify-self-center">
+                    <h4 class="font-heading font-semibold text-gray-900 dark:text-white text-lg mb-6">Quick Links</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="about.html" class="hover:text-orange-600 font-medium transition-colors inline-block text-gray-500 dark:text-gray-400">Our Story</a></li>
+                        
+                        <li><a href="#" class="hover:text-orange-600 font-medium transition-colors inline-block text-gray-500 dark:text-gray-400">Collection</a></li>
+                        <li><a href="events.html" class="hover:text-orange-600 font-medium transition-colors inline-block text-gray-500 dark:text-gray-400">Consultations</a></li>
+                        <li><a href="services.html" class="text-orange-600 font-semibold block">Services</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact & Hours -->
+                <div class="lg:col-span-3">
+                    <h4 class="font-heading font-semibold text-gray-900 dark:text-white text-lg mb-6">Visit Us</h4>
+                    <ul class="space-y-4 text-sm text-gray-500 dark:text-gray-400 font-medium">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot mt-1 text-orange-600"></i>
+                            <span>123 Sleep Sanctuary Boulevard, Comfort City, CC 90210</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-orange-600"></i>
+                            <a href="tel:5551234567" class="hover:text-orange-600 transition-colors">(555) 123-4567</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-orange-600"></i>
+                            <a href="mailto:hello@Somnusstudio.com" class="hover:text-orange-600 transition-colors">hello@Somnusstudio.com</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div class="lg:col-span-3">
+                    <h4 class="font-heading font-semibold text-gray-900 dark:text-white text-lg mb-6">Newsletter</h4>
+                    <p class="text-gray-500 dark:text-gray-400 text-sm mb-4 font-medium">Subscribe for styling workshops, new design theme releases, and premium discount codes.</p>
+                    <form class="flex flex-col gap-3">
+                        <input type="email" placeholder="Your email address" class="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-md text-gray-900 dark:text-white focus:outline-none focus:border-orange-600 focus:ring-1 focus:ring-orange-600 transition-colors shadow-inner" required>
+                        <button type="submit" class="w-full px-4 h-12 flex items-center justify-center bg-orange-600 hover:bg-orange-700 text-white font-bold rounded-md transition-colors shadow-sm">
+                            Subscribe
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-200 dark:border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 dark:text-gray-400 font-medium">
+                <p>&copy; 2026 Somnus. All rights reserved.</p>
+                <div class="flex gap-6 mt-4 md:mt-0 items-center">
+                    <a href="services.html#contactForm" class="text-orange-600 font-bold hover:text-orange-700 transition-colors">Book Now</a>
+                    <a href="#" class="hover:text-orange-600 transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-orange-600 transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Global Javascript -->
+    <script src="script.js"></script>
+</body>
+</html>
