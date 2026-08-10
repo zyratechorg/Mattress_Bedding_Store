@@ -36,7 +36,7 @@
     <!-- Custom CSS -->
     <link rel="stylesheet" href="styles.css">
     <!-- FontAwesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 </head>
 <body class="bg-orange-50 dark:bg-black text-gray-800 dark:text-gray-100 antialiased transition-colors duration-300 min-h-screen flex flex-col relative">
 
@@ -75,7 +75,7 @@
                 </svg>
                         <span class="font-heading text-xl md:text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Somnus</span>
                     </a>
-                    <h1 class="font-heading text-3xl font-semibold text-gray-900 dark:text-white mb-2">Join Somnus</h1>
+                    <h1 class="font-heading auth-card-title text-gray-900 dark:text-white mb-2">Join Somnus</h1>
                     <p class="text-gray-500 dark:text-gray-400">Create an account to earn comfort points on mattress purchases and access exclusive trial details.</p>
                 </div>
 
@@ -95,30 +95,43 @@
                     <div>
                         <label for="email" class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">Email Address</label>
                         <div class="relative">
-                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <div class="absolute inset-y-0 left-0 rtl:left-auto rtl:right-0 pl-3 rtl:pl-0 rtl:pr-3 flex items-center pointer-events-none">
                                 <i class="fa-solid fa-envelope text-gray-400"></i>
                             </div>
-                            <input type="email" id="email" required placeholder="name@example.com" class="pl-10 w-full px-4 py-3 bg-gray-50 dark:bg-black border border-gray-200 dark:border-gray-700 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent text-gray-900 dark:text-white transition shadow-sm">
+                            <input type="email" id="email" required placeholder="name@example.com" class="pl-10 rtl:pl-4 rtl:pr-10 w-full px-4 py-3 bg-gray-50 dark:bg-black border border-gray-200 dark:border-gray-700 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent text-gray-900 dark:text-white transition shadow-sm">
                         </div>
                     </div>
 
                     <div>
                         <label for="password" class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">Password</label>
                         <div class="relative">
-                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <div class="absolute inset-y-0 left-0 rtl:left-auto rtl:right-0 pl-3 rtl:pl-0 rtl:pr-3 flex items-center pointer-events-none">
                                 <i class="fa-solid fa-lock text-gray-400"></i>
                             </div>
                             <input type="password" id="password" required placeholder="Create a strong password" class="pl-10 pr-10 w-full px-4 py-3 bg-gray-50 dark:bg-black border border-gray-200 dark:border-gray-700 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent text-gray-900 dark:text-white transition shadow-sm">
-                            <button type="button" onclick="togglePasswordVisibility('password', this)" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 focus:outline-none" aria-label="Toggle password visibility">
+                            <button type="button" onclick="togglePasswordVisibility('password', this)" class="absolute inset-y-0 right-0 rtl:right-auto rtl:left-0 pr-3 rtl:pr-0 rtl:pl-3 flex items-center text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 focus:outline-none" aria-label="Toggle password visibility">
                                 <i class="fa-solid fa-eye"></i>
                             </button>
                         </div>
                         <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">Must be at least 8 characters long.</p>
                     </div>
 
-                    <div class="flex items-start rtl:justify-end" dir="ltr">
+                    <div>
+                        <label for="confirmPassword" class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">Confirm Password</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 rtl:left-auto rtl:right-0 pl-3 rtl:pl-0 rtl:pr-3 flex items-center pointer-events-none">
+                                <i class="fa-solid fa-lock text-gray-400"></i>
+                            </div>
+                            <input type="password" id="confirmPassword" required placeholder="Confirm your password" class="pl-10 pr-10 w-full px-4 py-3 bg-gray-50 dark:bg-black border border-gray-200 dark:border-gray-700 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent text-gray-900 dark:text-white transition shadow-sm">
+                            <button type="button" onclick="togglePasswordVisibility('confirmPassword', this)" class="absolute inset-y-0 right-0 rtl:right-auto rtl:left-0 pr-3 rtl:pr-0 rtl:pl-3 flex items-center text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 focus:outline-none" aria-label="Toggle password visibility">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start">
                         <input id="terms" type="checkbox" required class="mt-1 h-4 w-4 text-orange-600 focus:ring-orange-500 border-gray-300 rounded bg-gray-50 dark:bg-black dark:border-gray-700 shrink-0">
-                        <label for="terms" class="ml-2 block text-sm text-gray-700 dark:text-gray-300">
+                        <label for="terms" class="ms-2 block text-sm text-gray-700 dark:text-gray-300">
                             I agree to the <a href="#" class="text-orange-600 hover:text-orange-700 underline">Terms of Service</a> and <a href="#" class="text-orange-600 hover:text-orange-700 underline">Privacy Policy</a>.
                         </label>
                     </div>

@@ -36,7 +36,7 @@
     <!-- Custom CSS -->
     <link rel="stylesheet" href="styles.css">
     <!-- FontAwesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 </head>
 <body class="bg-white dark:bg-black text-gray-800 dark:text-gray-100 antialiased transition-colors duration-300">
 
@@ -76,7 +76,6 @@
                 </button>
                 <div class="hidden xl:flex gap-3 ml-4">
                     <a href="login.html" class="border border-orange-600 text-orange-600 hover:bg-orange-600 hover:text-white dark:hover:text-white font-medium text-sm px-4 h-10 flex items-center justify-center rounded-md transition-colors shadow-sm">Login</a>
-                    <a href="signup.html" class="bg-orange-600 hover:bg-orange-700 text-white font-medium text-sm px-4 h-10 flex items-center justify-center rounded-md transition-colors shadow-sm">Sign Up</a>
                 </div>
                 
                 <button onclick="toggleMobileMenu()" class="xl:hidden text-gray-600 dark:text-gray-300 p-2 text-2xl focus:outline-none">
@@ -110,15 +109,8 @@
             <a href="services.html" class="nav-link block px-4 py-3 rounded-md text-gray-700 dark:text-gray-200 hover:bg-orange-50 dark:hover:bg-gray-800 hover:text-orange-600 font-medium transition-colors">Services</a>
             <a href="events.html" class="nav-link block px-4 py-3 rounded-md text-gray-700 dark:text-gray-200 hover:bg-orange-50 dark:hover:bg-gray-800 hover:text-orange-600 font-medium transition-colors">Consultations</a>
             <a href="contact.html" class="nav-link block px-4 py-3 rounded-md text-gray-700 dark:text-gray-200 hover:bg-orange-50 dark:hover:bg-gray-800 hover:text-orange-600 font-medium transition-colors">Contact</a>
-            <div class="h-px bg-gray-200 dark:bg-gray-900 my-4 mx-4"></div>
-            <button onclick="toggleRTL()" class="flex items-center gap-3 px-4 py-3 rounded-md text-gray-700 dark:text-gray-200 hover:bg-orange-50 dark:hover:bg-gray-800 hover:text-orange-600 font-medium transition-colors w-full">
-                <i class="fa-solid fa-right-left text-sm"></i>
-                <span class="rtl-icon-ltr">Switch to RTL</span>
-                <span class="rtl-icon-rtl hidden">Switch to LTR</span>
-            </button>
-            <div class="flex flex-col gap-3 mx-4 mb-4">
+            <div class="flex flex-col gap-3 mx-4 my-4">
                 <a href="login.html" class="block w-full py-3 border border-orange-600 text-orange-600 hover:bg-orange-600 hover:text-white dark:hover:text-white font-medium text-center rounded-md transition-colors shadow-sm">Login</a>
-                <a href="signup.html" class="block w-full py-3 bg-orange-600 hover:bg-orange-700 text-white font-medium text-center rounded-md transition-colors shadow-sm">Sign Up</a>
             </div>
         </nav>
     </div>
@@ -128,10 +120,10 @@
         
         <!-- Hero Section -->
         <section class="relative text-white py-20 md:py-32 overflow-hidden border-b border-gray-200 dark:border-gray-800 subpage-hero">
-            <div class="absolute inset-0 z-0 pointer-events-none" style="background-image: url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=2000&auto=format&fit=crop'); background-size: cover; background-position: center;"></div>
+            <div class="absolute inset-0 z-0 pointer-events-none" style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQufXmKrG-qowVEmyGLR1szp0uQPg_V3c1SvdqmdAfNQ8IClVgc3F0EuY34&s=10'); background-size: cover; background-position: center;"></div>
             <div class="absolute inset-0 z-0 bg-black/60 pointer-events-none"></div>
             <div class="container mx-auto px-4 text-center relative z-10">
-                <h1 data-animate="fade-down" class="font-heading text-4xl md:text-5xl lg:text-6xl font-semibold mb-6">About Us</h1>
+                <h1 data-animate="fade-down" class="font-heading text-3xl md:text-4xl lg:text-5xl font-semibold mb-6">About Us</h1>
                 <p data-animate="fade-down" data-delay="200" class="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto">
                     A look into our story, our materials, and the values we stand for at Somnus.
                 </p>
@@ -145,10 +137,10 @@
                     <div data-animate="slide-right" class="w-full lg:w-1/2 text-center lg:text-left">
                         <span class="text-orange-700 font-bold tracking-wider uppercase text-sm mb-4 block">Our Story</span>
                         
-                        <h1 class="font-heading text-4xl md:text-5xl font-semibold text-gray-900 dark:text-white mb-6">
+                        <h1 class="font-heading text-3xl md:text-4xl font-semibold text-gray-900 dark:text-white mb-6">
                             Where Science, Eco-Luxury & Deep Comfort Intersect
                         </h1>
-                        <p class="text-gray-700 dark:text-gray-300 text-lg mb-6 leading-relaxed">
+                        <p class="text-gray-700 dark:text-gray-300 mb-6 leading-relaxed">
                             Somnus began in 2018 when two partners—a passionate mattress design engineer and a sleep ergonomics specialist—realized that modern sleep solutions had lost their way. Too many people were waking up with chronic back pain, sleeping hot on cheap chemical foams, or struggling to find clean, eco-friendly mattresses.
                         </p>
                         <p class="text-gray-700 dark:text-gray-300 mb-8 leading-relaxed">
@@ -215,7 +207,7 @@
                             <img src="https://i.pravatar.cc/150?img=12" alt="David Chen" class="w-full h-full object-cover">
                         </div>
                         <h4 class="font-semibold text-gray-900 dark:text-white text-lg">David Chen</h4>
-                        <p class="text-xs text-orange-600 uppercase tracking-widest font-medium mb-3">Co-Founder & Sleep Engineer</p>
+                        <div class="text-xs text-orange-600 uppercase tracking-widest font-medium mb-3">Co-Founder & Sleep Engineer</div>
                         <p class="text-sm text-gray-600 dark:text-gray-400 italic">Favorite model: Serene Hybrid</p>
                     </div>
 
@@ -225,7 +217,7 @@
                             <img src="https://i.pravatar.cc/150?img=5" alt="Sarah Jenkins" class="w-full h-full object-cover">
                         </div>
                         <h4 class="font-semibold text-gray-900 dark:text-white text-lg">Sarah Jenkins</h4>
-                        <p class="text-xs text-orange-600 uppercase tracking-widest font-medium mb-3">Co-Founder & Ergonomic Expert</p>
+                        <div class="text-xs text-orange-600 uppercase tracking-widest font-medium mb-3">Co-Founder & Ergonomic Expert</div>
                         <p class="text-sm text-gray-600 dark:text-gray-400 italic">Favorite model: Organic Latex</p>
                     </div>
 
@@ -235,7 +227,7 @@
                             <img src="https://i.pravatar.cc/150?img=33" alt="Mia Rodriguez" class="w-full h-full object-cover">
                         </div>
                         <h4 class="font-semibold text-gray-900 dark:text-white text-lg">Mia Rodriguez</h4>
-                        <p class="text-xs text-orange-600 uppercase tracking-widest font-medium mb-3">Showroom Coordinator</p>
+                        <div class="text-xs text-orange-600 uppercase tracking-widest font-medium mb-3">Showroom Coordinator</div>
                         <p class="text-sm text-gray-600 dark:text-gray-400 italic">Favorite size: Queen</p>
                     </div>
 
@@ -245,7 +237,7 @@
                             <img src="https://i.pravatar.cc/150?img=11" alt="James Wilson" class="w-full h-full object-cover">
                         </div>
                         <h4 class="font-semibold text-gray-900 dark:text-white text-lg">James Wilson</h4>
-                        <p class="text-xs text-orange-600 uppercase tracking-widest font-medium mb-3">Quality Control Specialist</p>
+                        <div class="text-xs text-orange-600 uppercase tracking-widest font-medium mb-3">Quality Control Specialist</div>
                         <p class="text-sm text-gray-600 dark:text-gray-400 italic">Favorite feel: Plush Pillow-Top</p>
                     </div>
                 </div>
@@ -286,8 +278,8 @@
             <div class="absolute -left-40 -bottom-40 w-96 h-96 bg-teal-800 rounded-full opacity-50 blur-3xl"></div>
 
             <div class="container mx-auto px-4 text-center relative z-10 max-w-4xl">
-                <i class="fa-solid fa-hands-holding-child text-5xl text-orange-500 mb-6 drop-shadow-sm"></i>
-                <h2 class="font-heading text-3xl md:text-4xl font-semibold mb-6">Restoring Comfort to Communities</h2>
+                <i class="fa-solid fa-hands-holding-child text-5xl text-[#C8A97E] mb-6 drop-shadow-sm"></i>
+                <h2 class="font-heading text-3xl md:text-4xl font-semibold text-white mb-6">Restoring Comfort to Communities</h2>
                 <p class="text-lg md:text-xl text-teal-100 mb-8 leading-relaxed">
                     We believe everyone deserves a comfortable place to sleep. Every month, we donate 5% of our profits and returned, sanitized mattresses from our trial period to local shelter programs and housing initiatives. We also sponsor sleep education programs in community centers.
                 </p>
@@ -331,7 +323,7 @@
                     <div class="flex gap-4">
                         <a href="#" class="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-900 flex items-center justify-center text-gray-600 dark:text-gray-400 hover:bg-orange-600 hover:text-white dark:hover:text-white transition-all transform hover:-translate-y-1"><i class="fa-brands fa-instagram"></i></a>
                         <a href="#" class="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-900 flex items-center justify-center text-gray-600 dark:text-gray-400 hover:bg-orange-600 hover:text-white dark:hover:text-white transition-all transform hover:-translate-y-1"><i class="fa-brands fa-facebook-f"></i></a>
-                        <a href="#" class="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-900 flex items-center justify-center text-gray-600 dark:text-gray-400 hover:bg-orange-600 hover:text-white dark:hover:text-white transition-all transform hover:-translate-y-1"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-900 flex items-center justify-center text-gray-600 dark:text-gray-400 hover:bg-orange-600 hover:text-white dark:hover:text-white transition-all transform hover:-translate-y-1"><i class="fa-brands fa-x-twitter"></i></a>
                         <a href="#" class="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-900 flex items-center justify-center text-gray-600 dark:text-gray-400 hover:bg-orange-600 hover:text-white dark:hover:text-white transition-all transform hover:-translate-y-1"><i class="fa-brands fa-tiktok"></i></a>
                     </div>
                 </div>
