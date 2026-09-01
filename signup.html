@@ -5,15 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Create Account | Somnus</title>
     <!-- Favicon -->
-    <link class="favicon-icon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-orange-600 transform group-hover:scale-105 transition-transform duration-300">
-    <path d="M21.5 3C19.8 4.2 19.8 6.8 21.3 8.2C22.1 8.9 23.2 9.2 24.2 9.1C23.3 10.8 21.4 11.8 19.4 11.6C16.9 11.3 15.1 9.1 15.3 6.6C15.5 4.5 17.1 2.8 19.2 2.3C20 2.1 20.8 2.3 21.5 3Z" fill="currentColor"/>
-    <path d="M5 24V13.5C5 11 7 9 9.5 9H14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-    <rect x="4" y="18" width="24" height="4.5" rx="2.2" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.8"/>
-    <rect x="7" y="12.5" width="8" height="4.5" rx="1.8" fill="currentColor"/>
-    <rect x="17" y="12.5" width="8" height="4.5" rx="1.8" fill="currentColor"/>
-    <path d="M3 24H29" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-    <path d="M6.5 24V26.5M25.5 24V26.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-</svg>">
+    <link class="favicon-icon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg viewBox='0 0 32 32' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M21.5 3C19.8 4.2 19.8 6.8 21.3 8.2C22.1 8.9 23.2 9.2 24.2 9.1C23.3 10.8 21.4 11.8 19.4 11.6C16.9 11.3 15.1 9.1 15.3 6.6C15.5 4.5 17.1 2.8 19.2 2.3C20 2.1 20.8 2.3 21.5 3Z' fill='%23ea580c'/><path d='M5 24V13.5C5 11 7 9 9.5 9H14' stroke='%23ea580c' stroke-width='2' stroke-linecap='round'/><rect x='4' y='18' width='24' height='4.5' rx='2.2' fill='%23ea580c' fill-opacity='0.2' stroke='%23ea580c' stroke-width='1.8'/><rect x='7' y='12.5' width='8' height='4.5' rx='1.8' fill='%23ea580c'/><rect x='17' y='12.5' width='8' height='4.5' rx='1.8' fill='%23ea580c'/><path d='M3 24H29' stroke='%23ea580c' stroke-width='2' stroke-linecap='round'/><path d='M6.5 24V26.5M25.5 24V26.5' stroke='%23ea580c' stroke-width='2' stroke-linecap='round'/></svg>">
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -50,11 +42,11 @@
 
     <!-- RTL and Theme Buttons -->
     <div class="absolute top-4 right-6 z-20 flex items-center gap-4">
-        <button onclick="toggleTheme()" class="w-10 h-10 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:text-orange-600 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-all" aria-label="Toggle Dark Mode">
+        <button onclick="toggleTheme()" class="w-10 h-10 flex items-center justify-center text-gray-600 dark:text-gray-300 hover:text-orange-600 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" aria-label="Toggle Light/Dark Theme">
             <i class="fa-solid fa-moon dark:hidden text-lg"></i>
             <i class="fa-solid fa-sun hidden dark:block text-lg"></i>
         </button>
-        <button onclick="toggleRTL()" class="w-10 h-10 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:text-orange-600 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-all font-bold text-xs" aria-label="Toggle RTL/LTR">
+        <button onclick="toggleRTL()" class="w-10 h-10 flex items-center justify-center text-gray-600 dark:text-gray-300 hover:text-orange-600 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" aria-label="Toggle RTL/LTR">
             <span class="rtl-icon-ltr">RTL</span>
             <span class="rtl-icon-rtl hidden">LTR</span>
         </button>
