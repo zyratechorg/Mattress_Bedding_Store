@@ -321,13 +321,11 @@ function triggerHeroReveal() {
     const heroSection = document.querySelector('main section, body > section');
     if (!heroSection) return;
 
-    // Trigger reveal sequence for Hero fold
-    setTimeout(() => {
-        const elements = heroSection.querySelectorAll('.hero-h1-home, .hero-sub-home, .hero-cta-home, .hero-img-home, .hero-h1-promo, .hero-sub-promo, .hero-cta-promo, .hero-img-promo, .hero-h1-about, .hero-sub-about, .hero-cta-about, .hero-img-about, .hero-h1-services, .hero-sub-services, .hero-cta-services, .hero-img-services, .hero-h1-collection, .hero-sub-collection, .hero-cta-collection, .hero-img-collection, .hero-h1-bookings, .hero-sub-bookings, .hero-cta-bookings, .hero-img-bookings, .hero-h1-contact, .hero-sub-contact, .hero-cta-contact, .hero-img-contact');
-        elements.forEach(el => {
-            el.classList.add('is-visible');
-        });
-    }, 500);
+    // Trigger reveal sequence for Hero fold immediately
+    const elements = heroSection.querySelectorAll('.hero-h1-home, .hero-sub-home, .hero-cta-home, .hero-img-home, .hero-h1-promo, .hero-sub-promo, .hero-cta-promo, .hero-img-promo, .hero-h1-about, .hero-sub-about, .hero-cta-about, .hero-img-about, .hero-h1-services, .hero-sub-services, .hero-cta-services, .hero-img-services, .hero-h1-collection, .hero-sub-collection, .hero-cta-collection, .hero-img-collection, .hero-h1-bookings, .hero-sub-bookings, .hero-cta-bookings, .hero-img-bookings, .hero-h1-contact, .hero-sub-contact, .hero-cta-contact, .hero-img-contact, [data-animate]');
+    elements.forEach(el => {
+        el.classList.add('is-visible');
+    });
 }
 
 // ==========================================================================
@@ -551,48 +549,30 @@ document.addEventListener('DOMContentLoaded', () => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     const delay = parseInt(entry.target.getAttribute('data-delay') || '0', 10);
-                    setTimeout(() => {
+                    if (delay > 0) {
+                        setTimeout(() => {
+                            entry.target.classList.add('is-visible');
+                        }, delay);
+                    } else {
                         entry.target.classList.add('is-visible');
-                    }, delay);
+                    }
                     observer.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.08 });
+        }, { threshold: 0.01 });
         
-        animatedEls.forEach(el => {
-            // Do not observe hero images; they are triggered by loader fade-out
-            if (!el.classList.contains('hero-img-home') && 
-                !el.classList.contains('hero-img-promo') && 
-                !el.classList.contains('hero-img-about') && 
-                !el.classList.contains('hero-img-services') && 
-                !el.classList.contains('hero-img-collection') && 
-                !el.classList.contains('hero-img-bookings') && 
-                !el.classList.contains('hero-img-contact')) {
-                observer.observe(el);
-            }
-        });
+        animatedEls.forEach(el => observer.observe(el));
     }
 
-    // 9.6 Loader Screen Control
+    // 9.6 Loader Screen Control - Instant non-blocking page transitions
     const progress = document.querySelector('.loader-progress');
     const loader = document.querySelector('.luxury-loader');
     if (progress && loader) {
-        let pWidth = 0;
-        const interval = setInterval(() => {
-            pWidth += Math.random() * 15;
-            if (pWidth >= 100) {
-                pWidth = 100;
-                clearInterval(interval);
-                
-                setTimeout(() => {
-                    loader.classList.add('hidden');
-                    setTimeout(() => loader.remove(), 1200);
-                    
-                    // Trigger hero transitions
-                    triggerHeroReveal();
-                }, 400);
-            }
-            progress.style.width = `${pWidth}%`;
+        progress.style.width = '100%';
+        setTimeout(() => {
+            loader.classList.add('hidden');
+            setTimeout(() => loader.remove(), 200);
+            triggerHeroReveal();
         }, 100);
     } else {
         triggerHeroReveal();
